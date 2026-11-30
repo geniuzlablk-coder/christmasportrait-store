@@ -656,31 +656,36 @@ const STYLE_PROMPTS = {
 };
 
 // ------------------------------------------------------------------
-// In-memory state (single-isolate only — see production notes).
+// Counters — Durable Object (shared) with in-memory fallback.
 //
-// PRODUCTION UPGRADE: these Maps live in ONE Worker isolate. Under
-// real traffic, requests land on many isolates, so per-visitor rate
-// limits and the daily cap are approximate here, not exact. The
-// production path is:
-//   - Per-visitor rate limit -> a Durable Object keyed by IP (or
-//     Cloudflare Rate Limiting rules on the route), and
-//   - Daily global cap + usage log -> a Durable Object counter (or
-//     D1 row), and
-//   - Cache -> the R2 binding (RESTYLE_CACHE) below, which IS shared.
-// Until then, this simple version is safe because the caps fail
-// OPEN per isolate only in the sense that each isolate counts
-// separately — worst case is a somewhat higher daily spend, bounded
-// by (isolates × cap). Keep MAX_TRANSFORMS_PER_DAY low until the
-// Durable Object counter lands.
+// The per-visitor free count and the two daily caps MUST be shared
+// across isolates. The in-memory Maps below count per isolate only,
+// so a visitor's 5 free transforms did not decrement reliably —
+// proven live 2026-11-25, when a Transform response reported 4
+// remaining after 2 extra versions were made, because it landed on
+// an isolate that had never counted the visitor. The production path
+// is the RestyleCounters Durable Object (env.COUNTERS, one instance
+// addressed by a stable name, storage-backed), which both checks and
+// records atomically. If the binding is missing — e.g. a deploy that
+// predates the DO migration — the worker falls back to the in-memory
+// Maps and logs a warning once, so it never crashes. If a DO call
+// itself errors, the same fallback applies (fail open: a counter
+// outage must not take the store down). The cache (R2 binding
+// RESTYLE_CACHE) is shared independently of the counters.
 // ------------------------------------------------------------------
 
 /** cacheKey -> { b64, mime, style, createdAt } — R2 is the production path. */
 const memoryCache = new Map();
-/** "ip|YYYY-MM-DD" -> count of PAID transforms today (cached hits are free). */
+/** Stable name of the single shared counter object (see RestyleCounters). */
+const COUNTERS_DO_NAME = "restyle-counters";
+/** "ip|YYYY-MM-DD" -> count of PAID transforms today (cached hits are free).
+ *  In-memory fallback only — see the counters section above. */
 const visitorCounts = new Map();
-/** "YYYY-MM-DD" -> count of PAID transforms today (this isolate). */
+/** "YYYY-MM-DD" -> count of PAID transforms today (this isolate).
+ *  In-memory fallback only — see the counters section above. */
 const dailyCounts = new Map();
-/** "YYYY-MM-DD" -> count of Workers AI transforms today (this isolate). */
+/** "YYYY-MM-DD" -> count of Workers AI transforms today (this isolate).
+ *  In-memory fallback only — see the counters section above. */
 const dailyWorkersAiCounts = new Map();
 
 // ------------------------------------------------------------------
@@ -689,6 +694,88 @@ const dailyWorkersAiCounts = new Map();
 
 function utcDay() {
   return new Date().toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
+}
+
+// ------------------------------------------------------------------
+// Counters access — one Durable Object round-trip per check/record.
+//
+// Why TWO round-trips per transform, not one: the check must run
+// BEFORE the model call (never spend a model call on a visitor at 0
+// remaining or a hit cap), and the record must run AFTER it succeeds
+// (only successful calls count — a model 429 never counts — and the
+// provider is known only after the call). A single upfront
+// check-and-increment would count failed calls and the wrong
+// provider's cap. Each call is a same-datacentre DO fetch (~ms).
+// ------------------------------------------------------------------
+
+/** True once the missing-binding warning has been logged (once per isolate). */
+let countersDoWarned = false;
+
+/**
+ * Read the three counts for this visitor/day. Routes to the shared
+ * Durable Object when bound; otherwise the in-memory fallback.
+ * Exported so the counter logic is unit-testable (see bugtest/).
+ */
+export async function countersCheck(env, visitorKey, day) {
+  if (env.COUNTERS) {
+    try {
+      const stub = env.COUNTERS.get(env.COUNTERS.idFromName(COUNTERS_DO_NAME));
+      const res = await stub.fetch("https://counters/", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ op: "check", visitorKey, day }),
+      });
+      if (!res.ok) throw new Error(`counters check HTTP ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      console.log(`restyle counters_do_error op=check fallback=memory ${e && e.message ? e.message : "unknown"}`);
+    }
+  } else if (!countersDoWarned) {
+    countersDoWarned = true;
+    console.log("restyle counters_do_unavailable fallback=memory binding=COUNTERS missing");
+  }
+  return {
+    visitorUsed: visitorCounts.get(visitorKey) || 0,
+    geminiDay: dailyCounts.get(day) || 0,
+    workersAiDay: dailyWorkersAiCounts.get(day) || 0,
+  };
+}
+
+/**
+ * Atomically record one successful transform: +1 for the visitor and
+ * +1 for the provider's daily cap. Returns the post-increment counts.
+ * Same routing/fallback as countersCheck. Exported for unit tests.
+ */
+export async function countersRecord(env, visitorKey, day, provider) {
+  if (env.COUNTERS) {
+    try {
+      const stub = env.COUNTERS.get(env.COUNTERS.idFromName(COUNTERS_DO_NAME));
+      const res = await stub.fetch("https://counters/", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ op: "record", visitorKey, day, provider }),
+      });
+      if (!res.ok) throw new Error(`counters record HTTP ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      console.log(`restyle counters_do_error op=record fallback=memory ${e && e.message ? e.message : "unknown"}`);
+    }
+  } else if (!countersDoWarned) {
+    countersDoWarned = true;
+    console.log("restyle counters_do_unavailable fallback=memory binding=COUNTERS missing");
+  }
+  const visitorUsed = (visitorCounts.get(visitorKey) || 0) + 1;
+  visitorCounts.set(visitorKey, visitorUsed);
+  let geminiDay = dailyCounts.get(day) || 0;
+  let workersAiDay = dailyWorkersAiCounts.get(day) || 0;
+  if (provider === "gemini") {
+    geminiDay += 1;
+    dailyCounts.set(day, geminiDay);
+  } else {
+    workersAiDay += 1;
+    dailyWorkersAiCounts.set(day, workersAiDay);
+  }
+  return { visitorUsed, geminiDay, workersAiDay };
 }
 
 function json(body, status = 200, extraHeaders = {}) {
@@ -1379,7 +1466,8 @@ async function handleRestyle(request, env) {
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const day = utcDay();
   const visitorKey = `${ip}|${day}`;
-  const usedToday = visitorCounts.get(visitorKey) || 0;
+  const counts = await countersCheck(env, visitorKey, day);
+  const usedToday = counts.visitorUsed;
   if (cached && cached.style === style) {
     console.log(`restyle cache_hit style=${style}`);
     return json({
@@ -1412,7 +1500,7 @@ async function handleRestyle(request, env) {
 
   if (hasGemini) {
     // 5a. Gemini global cost cap: MAX_TRANSFORMS_PER_DAY paid calls / day.
-    const dayCount = dailyCounts.get(day) || 0;
+    const dayCount = counts.geminiDay;
     if (dayCount >= MAX_TRANSFORMS_PER_DAY) {
       console.log(`restyle gemini_daily_cap_reached day=${day} count=${dayCount}`);
       geminiError = { error: "daily_cap", status: 429 };
@@ -1430,7 +1518,7 @@ async function handleRestyle(request, env) {
 
   if (!result && hasWorkersAI) {
     // 5b. Workers AI free-tier cap: MAX_WORKERS_AI_TRANSFORMS_PER_DAY / day.
-    const aiCount = dailyWorkersAiCounts.get(day) || 0;
+    const aiCount = counts.workersAiDay;
     if (aiCount >= MAX_WORKERS_AI_TRANSFORMS_PER_DAY) {
       console.log(`restyle workers_ai_daily_cap_reached day=${day} count=${aiCount}`);
       return errorJson("daily_cap", 429, {
@@ -1484,16 +1572,14 @@ async function handleRestyle(request, env) {
   }
 
   // 6. Record usage (only successful calls count) and cache the result.
-  visitorCounts.set(visitorKey, usedToday + 1);
-  if (provider === "gemini") {
-    dailyCounts.set(day, (dailyCounts.get(day) || 0) + 1);
-  } else {
-    dailyWorkersAiCounts.set(day, (dailyWorkersAiCounts.get(day) || 0) + 1);
-  }
+  //    One DO round-trip records the visitor + provider counts
+  //    atomically; the returned post-increment values drive the log
+  //    line and transforms_remaining below.
+  const after = await countersRecord(env, visitorKey, day, provider);
   console.log(
     `restyle success provider=${provider} style=${style} ` +
-    `gemini_day=${dailyCounts.get(day) || 0}/${MAX_TRANSFORMS_PER_DAY} ` +
-    `workers_ai_day=${dailyWorkersAiCounts.get(day) || 0}/${MAX_WORKERS_AI_TRANSFORMS_PER_DAY}`
+    `gemini_day=${after.geminiDay}/${MAX_TRANSFORMS_PER_DAY} ` +
+    `workers_ai_day=${after.workersAiDay}/${MAX_WORKERS_AI_TRANSFORMS_PER_DAY}`
   );
   await cachePut(env, cacheKey, result.b64, result.mime, style, provider);
 
@@ -1507,7 +1593,7 @@ async function handleRestyle(request, env) {
     style,
     cached: false,
     provider,
-    transforms_remaining: Math.max(0, FREE_PER_VISITOR_PER_DAY - (usedToday + 1)),
+    transforms_remaining: Math.max(0, FREE_PER_VISITOR_PER_DAY - after.visitorUsed),
     cache_key: cacheKey,
   });
 }
@@ -1592,6 +1678,7 @@ export default {
         max_transforms_per_day: MAX_TRANSFORMS_PER_DAY,
         max_workers_ai_transforms_per_day: MAX_WORKERS_AI_TRANSFORMS_PER_DAY,
         cache: env.RESTYLE_CACHE ? "r2" : "memory",
+        counters: env.COUNTERS ? "durable-object" : "memory",
       });
     }
 
@@ -1616,3 +1703,111 @@ export default {
     return errorJson("method_not_allowed", 405);
   },
 };
+
+// ------------------------------------------------------------------
+// RestyleCounters — Durable Object holding the shared counters.
+//
+// One instance (addressed by the stable name COUNTERS_DO_NAME) holds
+// all three counters, so every increment is serialized through it:
+// no races, no per-isolate drift. Traffic is tiny (<= 80 transforms
+// a day), so a single instance is not a bottleneck. State is
+// storage-backed (SQLite via the new_sqlite migration), so counts
+// survive DO eviction. Keys:
+//   visitor:<ip>|<YYYY-MM-DD>  -> transforms used by that visitor today
+//   gemini:<YYYY-MM-DD>        -> paid Gemini transforms today
+//   workersai:<YYYY-MM-DD>     -> Workers AI transforms today
+// The worker calls check() before the model (read-only) and record()
+// after a success (visitor + provider increments in one storage
+// transaction, so a crash can never record one without the other).
+// Keys older than yesterday are pruned best-effort, once per day,
+// so the keyspace stays ~2 days.
+// ------------------------------------------------------------------
+
+export class RestyleCounters {
+  constructor(ctx, _env) {
+    this.storage = ctx.storage;
+    this.lastCleanupDay = null;
+  }
+
+  async fetch(request) {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "bad_request" }, 400);
+    }
+    const op = body && body.op;
+    const visitorKey = body && body.visitorKey;
+    const day = body && body.day;
+    const provider = body && body.provider;
+    if (
+      (op !== "check" && op !== "record") ||
+      typeof visitorKey !== "string" ||
+      typeof day !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(day)
+    ) {
+      return json({ error: "bad_args" }, 400);
+    }
+    if (op === "record" && provider !== "gemini" && provider !== "workers-ai") {
+      return json({ error: "bad_args" }, 400);
+    }
+
+    const visitorStorageKey = `visitor:${visitorKey}`;
+    const geminiStorageKey = `gemini:${day}`;
+    const workersAiStorageKey = `workersai:${day}`;
+
+    if (op === "check") {
+      const [visitorUsed, geminiDay, workersAiDay] = await Promise.all([
+        this.storage.get(visitorStorageKey),
+        this.storage.get(geminiStorageKey),
+        this.storage.get(workersAiStorageKey),
+      ]);
+      return json({
+        visitorUsed: visitorUsed || 0,
+        geminiDay: geminiDay || 0,
+        workersAiDay: workersAiDay || 0,
+      });
+    }
+
+    // record: visitor + provider increments in one transaction, so a
+    // crash can never record one without the other.
+    const result = await this.storage.transaction(async (txn) => {
+      const visitorUsed = ((await txn.get(visitorStorageKey)) || 0) + 1;
+      await txn.put(visitorStorageKey, visitorUsed);
+      let geminiDay = (await txn.get(geminiStorageKey)) || 0;
+      let workersAiDay = (await txn.get(workersAiStorageKey)) || 0;
+      if (provider === "gemini") {
+        geminiDay += 1;
+        await txn.put(geminiStorageKey, geminiDay);
+      } else {
+        workersAiDay += 1;
+        await txn.put(workersAiStorageKey, workersAiDay);
+      }
+      return { visitorUsed, geminiDay, workersAiDay };
+    });
+
+    // Best-effort prune of keys older than yesterday, once per day.
+    // Never allowed to break counting.
+    if (this.lastCleanupDay !== day) {
+      this.lastCleanupDay = day;
+      try {
+        await this.pruneOldDays(day);
+      } catch (e) {
+        console.log(`restyle counters prune_failed ${e && e.message ? e.message : "unknown"}`);
+      }
+    }
+    return json(result);
+  }
+
+  async pruneOldDays(day) {
+    const d = new Date(`${day}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - 2);
+    const oldDay = d.toISOString().slice(0, 10);
+    const toDelete = [`gemini:${oldDay}`, `workersai:${oldDay}`];
+    const visitors = await this.storage.list({ prefix: "visitor:" });
+    for (const key of visitors.keys()) {
+      if (key.endsWith(`|${oldDay}`)) toDelete.push(key);
+    }
+    if (toDelete.length > 0) await this.storage.delete(toDelete);
+  }
+}
