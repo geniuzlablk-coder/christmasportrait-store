@@ -365,6 +365,7 @@
           <a href="#preview-studio">Your photo</a>
           <a href="#cards">Cards</a>
           <a href="#packs">Packs</a>
+          <a href="#puzzles">Puzzles</a>
           <a href="#certificate-studio">Certificate</a>
           <a href="#faq">Questions</a>
           <button class="cart-btn" id="cartOpen" type="button">Cart · <span id="cartCount">0</span> · $<span id="cartMiniTotal">0.00</span></button>
@@ -509,6 +510,17 @@
               <div id="aiMugRail" style="display:none;margin-top:14px;border:1px solid var(--gold);border-radius:12px;padding:14px;background:#FFFDF7">
                 <p style="margin:0 0 10px"><b>Your portrait on a mug — $29</b> <span class="soft">· the portrait you just approved, on a mug.</span></p>
                 <button class="btn btn-green btn-small" type="button" id="aiMugRailBtn">Add the mug — $29</button>
+              </div>
+              <div id="aiPuzzleRail" style="display:none;margin-top:14px;border:1px solid var(--gold);border-radius:12px;padding:14px;background:#FFFDF7">
+                <p style="margin:0 0 10px"><b>Your portrait as a puzzle — from $49</b> <span class="soft">· the portrait you just approved, made into a puzzle in a gift-ready tin.</span></p>
+                <div class="size-row" style="margin-bottom:10px">
+                  <label for="aiPuzzlePieces">Pieces</label>
+                  <select id="aiPuzzlePieces"><option value="252">252 pieces — $49</option><option value="500">500 pieces — $59</option><option value="1000">1000 pieces — $69</option></select>
+                  <button class="btn btn-green btn-small" type="button" id="aiPuzzleRailBtn">Add the puzzle — $49</button>
+                </div>
+                <p style="margin:0 0 10px"><b>Kids puzzle — $29</b> <span class="soft">· your child's photo as a 30-piece puzzle with big, safe pieces.</span></p>
+                <button class="btn btn-green btn-small" type="button" id="aiPuzzleKidsBtn">Add the kids puzzle — $29</button>
+                <p class="soft" style="font-size:.9rem;margin:12px 0 0">Printed gifts: order by Dec 10 for Christmas.</p>
               </div>
               <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
                 <p style="margin:0 0 8px;font-weight:700">One for each grandparent?</p>
@@ -808,6 +820,7 @@
               <li><a href="#preview-studio">Your photo</a></li>
               <li><a href="#cards">Christmas Cards</a></li>
               <li><a href="#packs">Packs</a></li>
+              <li><a href="#puzzles">Christmas Puzzles</a></li>
               <li><a href="#certificate-studio">Santa Certificate</a></li>
             </ul>
           </nav>
@@ -1029,6 +1042,16 @@
         </div>
       </div>
     </section>
+    <!-- ============ CHRISTMAS PUZZLES (2026-12-01): 6 scene puzzles + custom portrait puzzles in the gift shop ============ -->
+    <section id="puzzles" style="padding-top:0">
+      <div class="wrap">
+        <p class="kicker">Christmas Puzzles</p>
+        <h2>Christmas puzzles — quiet evenings, together</h2>
+        <p class="soft" style="max-width:44rem">Six premium Christmas scenes as jigsaw puzzles, in a gift-ready tin. Pick a scene, pick your piece count — 252 pieces for a relaxed evening, 500 for a weekend, 1000 for the full Christmas challenge. Printed gifts: order by <b>Dec 10</b> for Christmas delivery.</p>
+        <div class="shop-grid" id="puzzleGrid"></div>
+        <p class="soft" style="margin-top:18px">Want your own family on a puzzle? Make your portrait in the Studio above — once you approve it, add a puzzle of your portrait from $49, or a 30-piece kids puzzle with big, safe pieces for $29.</p>
+      </div>
+    </section>
     <!-- ============ OLD BUNDLES (hidden in the rebuild — replaced by Packs; code kept intact) ============ -->
     <section id="bundles" style="padding-top:0" class="hidden-for-now">
       <div class="wrap">
@@ -1143,6 +1166,29 @@
         santaset:{name:"Santa Letter + Portrait Gift Set", price:49},
         pettee:{name:"Christmas Portrait Tee", price:29},
         phonecase:{name:"Christmas Phone Case", price:24},
+        /* Christmas Puzzles (2026-12-01): 8 products, 22 cart variants — scene + family tin in 252/500/1000 pieces, kids in 30 */
+        "puzzle-santa-252":{name:"Christmas Puzzle — Classic Santa Snow, 252 pieces", price:49},
+        "puzzle-santa-500":{name:"Christmas Puzzle — Classic Santa Snow, 500 pieces", price:59},
+        "puzzle-santa-1000":{name:"Christmas Puzzle — Classic Santa Snow, 1000 pieces", price:69},
+        "puzzle-market-252":{name:"Christmas Puzzle — Christmas Market, 252 pieces", price:49},
+        "puzzle-market-500":{name:"Christmas Puzzle — Christmas Market, 500 pieces", price:59},
+        "puzzle-market-1000":{name:"Christmas Puzzle — Christmas Market, 1000 pieces", price:69},
+        "puzzle-aurora-252":{name:"Christmas Puzzle — Aurora Night, 252 pieces", price:49},
+        "puzzle-aurora-500":{name:"Christmas Puzzle — Aurora Night, 500 pieces", price:59},
+        "puzzle-aurora-1000":{name:"Christmas Puzzle — Aurora Night, 1000 pieces", price:69},
+        "puzzle-royal-252":{name:"Christmas Puzzle — Winter Royal, 252 pieces", price:49},
+        "puzzle-royal-500":{name:"Christmas Puzzle — Winter Royal, 500 pieces", price:59},
+        "puzzle-royal-1000":{name:"Christmas Puzzle — Winter Royal, 1000 pieces", price:69},
+        "puzzle-colombo-252":{name:"Christmas Puzzle — Colombo Christmas, 252 pieces", price:49},
+        "puzzle-colombo-500":{name:"Christmas Puzzle — Colombo Christmas, 500 pieces", price:59},
+        "puzzle-colombo-1000":{name:"Christmas Puzzle — Colombo Christmas, 1000 pieces", price:69},
+        "puzzle-cabin-252":{name:"Christmas Puzzle — Snowy Cabin, 252 pieces", price:49},
+        "puzzle-cabin-500":{name:"Christmas Puzzle — Snowy Cabin, 500 pieces", price:59},
+        "puzzle-cabin-1000":{name:"Christmas Puzzle — Snowy Cabin, 1000 pieces", price:69},
+        "puzzle-family-252":{name:"Family Portrait Puzzle — 252 pieces, gift-ready tin", price:49},
+        "puzzle-family-500":{name:"Family Portrait Puzzle — 500 pieces, gift-ready tin", price:59},
+        "puzzle-family-1000":{name:"Family Portrait Puzzle — 1000 pieces, gift-ready tin", price:69},
+        "puzzle-kids":{name:"Kids Portrait Puzzle — 30 big pieces", price:29},
         nicelist:{name:"My Nice List Portrait — Canvas", price:49},
         nicelistportrait:{name:"My Nice List Portrait — Digital Portrait", price:39},
         milo:{name:"Milo and the Lost Star — Kids Book (PDF)", price:9},
@@ -1188,7 +1234,24 @@
         {id:"pettee", name:"Christmas Portrait Tee", price:29, fit:"cover", best:"Your photo on a tee — family, kids, or the pet who runs the house", cutoff:"Dec 10", cats:["her","him","kids","pets"], note:"Your photo — pet, family, whoever runs the house — printed large on the chest of a deep-green tee.",
           img:IMG+"512bd95c-5e81-4995-b165-ad7326715faa", alt:"A folded deep-green tee with a family Christmas portrait printed on the chest"},
         {id:"phonecase", name:"Christmas Phone Case", price:24, fit:"cover", best:"Teens, stocking stuffers, last-minute gifts", cutoff:"Dec 10", cats:["her","him","kids"], note:"Your portrait on a protective phone case — a stocking stuffer they'll actually use every day.",
-          img:IMG+"3bd2e3a2-3ba8-46ce-88ab-f9e8bdd98480", alt:"A phone case printed with a family Christmas portrait"}
+          img:IMG+"3bd2e3a2-3ba8-46ce-88ab-f9e8bdd98480", alt:"A phone case printed with a family Christmas portrait"},
+        /* Christmas Puzzles (2026-12-01): 6 scene puzzles + family tin + kids. printify draft ids are data only, never shown. */
+        {id:"puzzle-santa", name:"Christmas Puzzle — Classic Santa Snow", price:49, fit:"cover", best:"Family puzzle nights, grandparents, under the tree", cutoff:"Dec 10", cats:["home","kids"], note:"Classic Santa Snow as a premium jigsaw in a gift-ready tin. Pick your piece count — 252, 500 or 1000 pieces.", pieces:true, printify:"6b0ee313246c5a232e010c71",
+          img:IMG+"f3aff018-a428-421a-948f-cc182931d4ec", alt:"Classic Santa Snow Christmas scene jigsaw puzzle"},
+        {id:"puzzle-market", name:"Christmas Puzzle — Christmas Market", price:49, fit:"cover", best:"Family puzzle nights, market lovers, the coffee table", cutoff:"Dec 10", cats:["home","kids"], note:"Christmas Market as a premium jigsaw in a gift-ready tin. Pick your piece count — 252, 500 or 1000 pieces.", pieces:true, printify:"6b0ee31d053217d87c0d6171",
+          img:IMG+"6db926d6-bcd9-4056-80c9-e5e0c3c73a83", alt:"Christmas Market scene jigsaw puzzle"},
+        {id:"puzzle-aurora", name:"Christmas Puzzle — Aurora Night", price:49, fit:"cover", best:"Family puzzle nights, stargazers, quiet evenings", cutoff:"Dec 10", cats:["home","kids"], note:"Aurora Night as a premium jigsaw in a gift-ready tin. Pick your piece count — 252, 500 or 1000 pieces.", pieces:true, printify:"6b0ee31f43f4c3892e0cb1e5",
+          img:IMG+"91cafd31-f4f4-4bf0-8f68-e80ff1856399", alt:"Aurora Night Christmas scene jigsaw puzzle"},
+        {id:"puzzle-royal", name:"Christmas Puzzle — Winter Royal", price:49, fit:"cover", best:"Family puzzle nights, grandparents, the formal gift", cutoff:"Dec 10", cats:["home","kids"], note:"Winter Royal as a premium jigsaw in a gift-ready tin. Pick your piece count — 252, 500 or 1000 pieces.", pieces:true, printify:"6b0ee320053217d87c0d6183",
+          img:IMG+"7162f7d3-957b-454b-9009-c82b88593794", alt:"Winter Royal Christmas scene jigsaw puzzle"},
+        {id:"puzzle-colombo", name:"Christmas Puzzle — Colombo Christmas", price:49, fit:"cover", best:"Family puzzle nights, Colombo homes, gifts from Sri Lanka", cutoff:"Dec 10", cats:["home","kids"], note:"Colombo Christmas as a premium jigsaw in a gift-ready tin. Pick your piece count — 252, 500 or 1000 pieces.", pieces:true, printify:"6b0ee322246c5a232e010c91",
+          img:IMG+"06ad2add-66b9-4511-8223-01fa7ae254c0", alt:"Colombo Christmas scene jigsaw puzzle"},
+        {id:"puzzle-cabin", name:"Christmas Puzzle — Snowy Cabin", price:49, fit:"cover", best:"Family puzzle nights, cabin lovers, fireside evenings", cutoff:"Dec 10", cats:["home","kids"], note:"Snowy Cabin as a premium jigsaw in a gift-ready tin. Pick your piece count — 252, 500 or 1000 pieces.", pieces:true, printify:"6b0ee32428fac05d180b7fd7",
+          img:IMG+"c8717922-0dd5-462a-9b65-c2bef54ef9b2", alt:"Snowy Cabin Christmas scene jigsaw puzzle"},
+        {id:"puzzle-family", name:"Family Portrait Puzzle — Your Portrait, in a Tin", price:49, fit:"cover", best:"The family gift — made from the portrait you approve", cutoff:"Dec 10", cats:["her","him","home","kids"], note:"Your approved portrait as a jigsaw in a gift-ready tin. Shown with our sample family portrait — yours takes its place. Pick your piece count — 252, 500 or 1000 pieces.", pieces:true, printify:"6b0edef5d5e9ca3ab60211e6",
+          img:IMG+"5fd0e0d7-ce55-4b33-8075-281de34602b5", alt:"Sample family portrait — your puzzle is made from the portrait you approve"},
+        {id:"puzzle-kids", name:"Kids Portrait Puzzle — 30 Big Pieces", price:29, fit:"cover", best:"Little hands, ages 3–6, the Christmas-morning gift", cutoff:"Dec 10", cats:["kids"], note:"Your child's photo as a 30-piece puzzle with big, safe pieces — made from the portrait you approve. Shown with our sample family portrait.", printify:"6b0edef95aa739586a0c5544",
+          img:IMG+"5fd0e0d7-ce55-4b33-8075-281de34602b5", alt:"Sample family portrait — your kids puzzle is made from the portrait you approve"}
       ];
       function money(n){ return "$" + n.toFixed(2); }
 
@@ -1218,6 +1281,9 @@
           }
           if(p.sizes){
             html += '<div class="size-row"><label for="size-' + p.id + '">Size</label><select id="size-' + p.id + '" data-size><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select><span class="soft" style="font-size:.88rem">2XL is $57</span></div>';
+          }
+          if(p.pieces){
+            html += '<div class="size-row"><label for="pieces-' + p.id + '">Pieces</label><select id="pieces-' + p.id + '" data-pieces><option value="252">252 pieces — $49</option><option value="500">500 pieces — $59</option><option value="1000">1000 pieces — $69</option></select></div>';
           }
           html += '<p class="meta-line"><b>Best for:</b> ' + p.best + '<br /><b>Order by:</b> ' + p.cutoff + ' for Christmas delivery</p>' +
             '<button class="btn btn-green" type="button" data-add="' + p.id + '">Add to Cart — ' + money(p.price) + '</button></div>';
@@ -1306,12 +1372,27 @@
             var cmap = { "Forest Green":"green", "Black":"black", "Dark Heather":"heather" };
             var ckey = cmap[colour] || "green";
             addToCart((size === "2XL" ? "hoodie2xl-" : "hoodie-") + ckey);
+          } else if(id.indexOf("puzzle-") === 0 && id !== "puzzle-kids"){
+            /* Puzzle tiles with a piece-count selector: the cart id is the
+               base id plus the chosen piece count (252 / 500 / 1000). */
+            var pcard = b.closest(".product");
+            var psel = pcard.querySelector("[data-pieces]");
+            var pcs = psel ? psel.value : "252";
+            addToCart(id + "-" + pcs);
           } else {
             addToCart(id);
           }
         }
       });
       shopGrid.addEventListener("change", function(e){
+        var psel = e.target.closest("[data-pieces]");
+        if(psel){
+          var pcard = psel.closest(".product");
+          var pprice = psel.value === "1000" ? 69 : psel.value === "500" ? 59 : 49;
+          pcard.querySelector("[data-price]").textContent = money(pprice);
+          pcard.querySelector("[data-add]").textContent = "Add to Cart — " + money(pprice);
+          return;
+        }
         var sel = e.target.closest("[data-size]");
         if(!sel) return;
         var card = sel.closest(".product");
@@ -1326,6 +1407,61 @@
         renderShop(b.getAttribute("data-filter"));
       });
       renderShop("all");
+
+      /* ---------- Christmas Puzzles section: 6 scene puzzles (2026-12-01) ----------
+         Same tile look as the gift shop, same piece-count pricing ($49/$59/$69).
+         The document-level [data-add] handler also fires for these buttons, but
+         "puzzle-<scene>" is not a cart id, so it no-ops; the grid handler below
+         adds the chosen piece-count variant. printify draft ids are data only. */
+      var PUZZLES = [
+        {id:"puzzle-santa", name:"Christmas Puzzle — Classic Santa Snow", best:"Family puzzle nights, grandparents, under the tree", printify:"6b0ee313246c5a232e010c71",
+          img:IMG+"f3aff018-a428-421a-948f-cc182931d4ec", alt:"Classic Santa Snow Christmas scene jigsaw puzzle"},
+        {id:"puzzle-market", name:"Christmas Puzzle — Christmas Market", best:"Family puzzle nights, market lovers, the coffee table", printify:"6b0ee31d053217d87c0d6171",
+          img:IMG+"6db926d6-bcd9-4056-80c9-e5e0c3c73a83", alt:"Christmas Market scene jigsaw puzzle"},
+        {id:"puzzle-aurora", name:"Christmas Puzzle — Aurora Night", best:"Family puzzle nights, stargazers, quiet evenings", printify:"6b0ee31f43f4c3892e0cb1e5",
+          img:IMG+"91cafd31-f4f4-4bf0-8f68-e80ff1856399", alt:"Aurora Night Christmas scene jigsaw puzzle"},
+        {id:"puzzle-royal", name:"Christmas Puzzle — Winter Royal", best:"Family puzzle nights, grandparents, the formal gift", printify:"6b0ee320053217d87c0d6183",
+          img:IMG+"7162f7d3-957b-454b-9009-c82b88593794", alt:"Winter Royal Christmas scene jigsaw puzzle"},
+        {id:"puzzle-colombo", name:"Christmas Puzzle — Colombo Christmas", best:"Family puzzle nights, Colombo homes, gifts from Sri Lanka", printify:"6b0ee322246c5a232e010c91",
+          img:IMG+"06ad2add-66b9-4511-8223-01fa7ae254c0", alt:"Colombo Christmas scene jigsaw puzzle"},
+        {id:"puzzle-cabin", name:"Christmas Puzzle — Snowy Cabin", best:"Family puzzle nights, cabin lovers, fireside evenings", printify:"6b0ee32428fac05d180b7fd7",
+          img:IMG+"c8717922-0dd5-462a-9b65-c2bef54ef9b2", alt:"Snowy Cabin Christmas scene jigsaw puzzle"}
+      ];
+      var puzzleGrid = document.getElementById("puzzleGrid");
+      function renderPuzzles(){
+        if(!puzzleGrid) return;
+        puzzleGrid.innerHTML = "";
+        PUZZLES.forEach(function(p){
+          var el = document.createElement("article");
+          el.className = "product";
+          el.innerHTML =
+            '<div class="product-art"><img class="fit-cover" src="' + p.img + '" alt="' + p.alt + '" loading="lazy" /></div>' +
+            '<div class="product-body"><h3>' + p.name + '</h3>' +
+            '<div><span class="serif" style="font-size:1.55rem;font-weight:800" data-price>$49.00</span></div>' +
+            '<p class="soft" style="margin:0">A premium jigsaw in a gift-ready tin — the picture on the box is the finished scene. Pick your piece count.</p>' +
+            '<div class="size-row"><label for="pz-' + p.id + '">Pieces</label><select id="pz-' + p.id + '" data-pieces><option value="252">252 pieces — $49</option><option value="500">500 pieces — $59</option><option value="1000">1000 pieces — $69</option></select></div>' +
+            '<p class="meta-line"><b>Best for:</b> ' + p.best + '<br /><b>Order by:</b> Dec 10 for Christmas delivery</p>' +
+            '<button class="btn btn-green" type="button" data-add="' + p.id + '">Add to Cart — $49.00</button></div>';
+          puzzleGrid.appendChild(el);
+        });
+      }
+      puzzleGrid.addEventListener("click", function(e){
+        var b = e.target.closest("[data-add]");
+        if(!b) return;
+        var card = b.closest(".product");
+        var sel = card.querySelector("[data-pieces]");
+        var pcs = sel ? sel.value : "252";
+        addToCart(b.getAttribute("data-add") + "-" + pcs);
+      });
+      puzzleGrid.addEventListener("change", function(e){
+        var sel = e.target.closest("[data-pieces]");
+        if(!sel) return;
+        var card = sel.closest(".product");
+        var price = sel.value === "1000" ? 69 : sel.value === "500" ? 59 : 49;
+        card.querySelector("[data-price]").textContent = money(price);
+        card.querySelector("[data-add]").textContent = "Add to Cart — " + money(price);
+      });
+      renderPuzzles();
 
       /* ---------- Cart ---------- */
       var cart = {};
@@ -1385,7 +1521,8 @@
         "mug","canvas","stocking","ornament",
         "hoodie","hoodie2xl","hoodie-green","hoodie-black","hoodie-heather",
         "hoodie2xl-green","hoodie2xl-black","hoodie2xl-heather",
-        "tote","pettee","phonecase","santaset","nicelist","nicelistportrait","ultimate"];
+        "tote","pettee","phonecase","santaset","nicelist","nicelistportrait","ultimate",
+        "puzzle-family-252","puzzle-family-500","puzzle-family-1000","puzzle-kids"];
       function aiGateBlocks(id){
         if(AI_GATED_IDS.indexOf(id) === -1) return false;
         return (typeof pvAiPendingApproval !== "undefined" && pvAiPendingApproval) && !pvApproved;
@@ -3357,6 +3494,17 @@ var PV_STYLE_SETS = {
           CPSRestyle.transform(ph.file, styleSlug(), rerollPick.seed, pvFamilyNameValue(), changeText || (isDrawingReroll ? undefined : rerollPick.hint));
         });
         document.getElementById("aiMugRailBtn").addEventListener("click", function(){ if(addToCart("mug")) openCart(); });
+        /* Puzzle rail (2026-12-01): family tin in the chosen piece count, plus the kids puzzle. No data-add on these buttons — the document-level handler would add the raw id a second time. */
+        document.getElementById("aiPuzzleRailBtn").addEventListener("click", function(){
+          var sel = document.getElementById("aiPuzzlePieces");
+          var pcs = sel ? sel.value : "252";
+          if(addToCart("puzzle-family-" + pcs)) openCart();
+        });
+        document.getElementById("aiPuzzlePieces").addEventListener("change", function(){
+          var price = this.value === "1000" ? 69 : this.value === "500" ? 59 : 49;
+          document.getElementById("aiPuzzleRailBtn").textContent = "Add the puzzle — $" + price;
+        });
+        document.getElementById("aiPuzzleKidsBtn").addEventListener("click", function(){ if(addToCart("puzzle-kids")) openCart(); });
         function syncOrnQty(){
           var val = document.getElementById("ornQtyVal"), tot = document.getElementById("ornQtyTotal"), add = document.getElementById("ornQtyAdd");
           if(val) val.textContent = ornamentQty + (ornamentQty === 1 ? " ornament" : " ornaments");
@@ -3751,12 +3899,14 @@ var PV_STYLE_SETS = {
         var panel = document.getElementById("aiApprovePanel");
         var note = document.getElementById("aiApproveNote");
         var rail = document.getElementById("aiMugRail");
+        var puzzleRail = document.getElementById("aiPuzzleRail");
         var btn = document.getElementById("aiApproveBtn");
         var line = document.getElementById("pvApprovedLine");
         if(panel) panel.style.display = "";
         if(btn){ btn.disabled = pvApproved; btn.textContent = pvApproved ? "Approved — this is the one" : "Yes, this is the one"; }
         if(note) note.textContent = pvApproved ? "Approved — your portrait is ready to go on gifts." : "Your portrait is only made into gifts once you approve it.";
         if(rail) rail.style.display = pvApproved ? "" : "none";
+        if(puzzleRail) puzzleRail.style.display = pvApproved ? "" : "none";
         /* The line above the product grid names the approved portrait
            once it is approved — the grid already shows it on every gift. */
         if(line) line.style.display = pvApproved ? "" : "none";
@@ -3766,10 +3916,12 @@ var PV_STYLE_SETS = {
         pvAiPendingApproval = false;
         var panel = document.getElementById("aiApprovePanel");
         var rail = document.getElementById("aiMugRail");
+        var puzzleRail = document.getElementById("aiPuzzleRail");
         var btn = document.getElementById("aiApproveBtn");
         var line = document.getElementById("pvApprovedLine");
         if(panel) panel.style.display = "none";
         if(rail) rail.style.display = "none";
+        if(puzzleRail) puzzleRail.style.display = "none";
         if(line) line.style.display = "none";
         if(btn){ btn.disabled = false; btn.textContent = "Yes, this is the one"; }
       }
