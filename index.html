@@ -389,8 +389,8 @@
           </div>
           <div class="cd-duo">
             <div class="cd-box">
-              <p class="cd-label">Order by Dec 20 <span>· printed gifts in time for Christmas</span></p>
-              <div class="countdown" role="timer" aria-label="Countdown to December 20 2026 printed-gift order cutoff">
+              <p class="cd-label">Order by Dec 10 <span>· printed gifts in time for Christmas</span></p>
+              <div class="countdown" role="timer" aria-label="Countdown to December 10 2026 printed-gift order cutoff">
                 <div class="cd-cell"><b id="cdD">–</b><span>Days</span></div>
                 <div class="cd-cell"><b id="cdH">–</b><span>Hours</span></div>
                 <div class="cd-cell"><b id="cdM">–</b><span>Mins</span></div>
@@ -404,9 +404,9 @@
         </div>
         <figure class="ba" style="margin:0">
           <div class="ba-stage">
-            <img class="ba-photo" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/845120af-7d2d-486b-b9e3-7cc81d523688" alt="Before — an ordinary family snapshot, the kind of photo you already have on your phone" width="1280" height="853" />
+            <img class="ba-photo" id="baBeforeImg" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/845120af-7d2d-486b-b9e3-7cc81d523688" alt="Before — an ordinary family snapshot, the kind of photo you already have on your phone" width="1280" height="853" />
             <div class="ba-after-wrap" id="baAfterWrap" style="clip-path:inset(0 45% 0 0)">
-              <img class="ba-photo" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/c37783b5-b945-449c-bcf3-30405e0e64c0" alt="After — AI-transformed Christmas portrait: the same family in Santa hats and matching red knitwear by a lit Christmas tree" width="1280" height="853" />
+              <img class="ba-photo" id="baAfterImg" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/c37783b5-b945-449c-bcf3-30405e0e64c0" alt="After — AI-transformed Christmas portrait: the same family in Santa hats and matching red knitwear by a lit Christmas tree" width="1280" height="853" />
             </div>
             <span class="ba-tag after">After · Delivered in 24h</span>
             <span class="ba-tag">Before · Your photo</span>
@@ -473,8 +473,10 @@
           <div class="pv-ai" id="pvAiBox" style="border:2px solid var(--gold);border-radius:12px;padding:16px;margin-top:14px;background:linear-gradient(180deg,#FFFDF7,#F7EFDA)">
             <p class="lbl" style="margin:0 0 6px">See your photo as a Christmas portrait</p>
             <p class="soft" style="margin:0 0 12px;font-size:.92rem">Tap the button below. You will see a preview with a watermark on it. The portrait you buy is clear, with no watermark, and ready in 24 hours. Your new portrait appears on every gift below.</p>
+            <p class="soft" id="aiBudgetLine" style="margin:0 0 12px;font-size:.92rem">5 free transforms a day. One tap = 1, a full 3-version proof = 3.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
               <button class="btn btn-gold" type="button" id="aiTransformBtn">Transform with AI</button>
+              <b id="aiBudgetCount" style="font-size:.95rem;white-space:nowrap">5 free left today</b>
               <span class="soft" style="font-size:.9rem" id="aiStatus">Your photo is only used to make your portrait. We never share it.</span>
             </div>
             <div id="aiPreviewWrap" style="display:none;margin-top:14px">
@@ -518,15 +520,17 @@
                   <b class="serif" id="ornQtyTotal" style="font-size:1.3rem">$29</b>
                   <button class="btn btn-green btn-small" type="button" id="ornQtyAdd">Add ornaments — $29</button>
                 </div>
-                <p class="soft" style="font-size:.9rem;margin:12px 0 0">Digital portraits arrive in 24 hours. Printed gifts: order by Dec 20 for Christmas.</p>
+                <p class="soft" style="font-size:.9rem;margin:12px 0 0">Digital portraits arrive in 24 hours. Printed gifts: order by Dec 10 for Christmas.</p>
                 <p class="soft" style="font-size:.9rem;margin:8px 0 0">If it arrives damaged, or it doesn't match the portrait you approved, tell us within 14 days — we remake and reship it free, and there's nothing to send back.</p>
               </div>
             </div>
           </div>
+          <!-- FIX 1: zoom now goes down to 0.5 so the whole photo can fit; Reset crop restores zoom 1 and no shift. -->
           <div class="pv-zoom">
             <label class="lbl" for="pvZoom">Zoom</label>
-            <input type="range" id="pvZoom" min="1" max="2" step="0.01" value="1" aria-label="Preview zoom" />
-            <span class="soft" style="font-size:.92rem">Zoom to crop your photo on the gifts</span>
+            <input type="range" id="pvZoom" min="0.5" max="2" step="0.01" value="1" aria-label="Preview zoom" />
+            <span class="soft" style="font-size:.92rem">Zoom out to fit everyone in, zoom in for a closer look</span>
+            <button class="btn btn-ghost btn-small" type="button" id="pvResetCrop">Reset crop</button>
           </div>
           <!-- PARKED 2026-11-25 (final round): stickers and scenes draw on the hidden featured stage below, so this button is hidden until the stage returns. Code intact; stickers stay manual-drag-only — never re-enable auto-placement. -->
           <div style="margin-top:14px" class="hidden-for-now">
@@ -678,9 +682,9 @@
           </div>
           <div class="card">
             <h3>Gift Pack</h3>
-            <p><span class="serif" style="font-size:2.2rem;font-weight:800">$89</span></p>
+            <p><span class="serif" style="font-size:2.2rem;font-weight:800">$59</span></p>
             <p class="soft">Portraits, plus your portrait on a mug.</p>
-            <button class="btn btn-red" type="button" data-add="giftpack" style="width:100%">Add Gift Pack — $89</button>
+            <button class="btn btn-red" type="button" data-add="giftpack" style="width:100%">Add Gift Pack — $59</button>
           </div>
           <div class="card">
             <h3>Card Pack</h3>
@@ -725,7 +729,7 @@
                 <li><span>Their portrait holding the certificate — framed canvas or digital portrait</span><b>$49 / $39</b></li>
                 <li><span>A personal letter from Santa, written just for them</span><b>Included</b></li>
               </ul>
-              <p style="margin-top:14px"><b>Printed gifts: order by Dec 20</b> <span class="soft">for Christmas delivery. Digital portraits arrive in 24 hours.</span></p>
+              <p style="margin-top:14px"><b>Printed gifts: order by Dec 10</b> <span class="soft">for Christmas delivery. Digital portraits arrive in 24 hours.</span></p>
             </div>
             <div>
               <canvas id="certCanvas" width="880" height="620" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 34px rgba(7,24,15,.28)" role="img" aria-label="Personalized Nice List certificate preview"></canvas>
@@ -773,12 +777,14 @@
           <p class="kicker">Questions</p>
           <h2>Before you order</h2>
           <div style="margin-top:20px">
-            <details class="faq" id="faq-speed"><summary>How fast will I get my portraits?</summary><p>Digital portraits arrive by email within 24 hours. Printed gifts are made to order — order by Dec 20 for Christmas delivery.</p></details>
+            <details class="faq" id="faq-speed"><summary>How fast will I get my portraits?</summary><p>Digital portraits arrive by email within 24 hours. Printed gifts are made to order — order by Dec 10 for Christmas delivery.</p></details>
             <details class="faq" id="faq-photo"><summary>What kind of photo works best?</summary><p>A clear, well-lit photo with faces visible. Phone photos are perfect. Up to 4 people fit the Family Pack; pets can join too.</p></details>
             <details class="faq" id="faq-guarantee"><summary>What if I don't love my portrait?</summary><p>Tell us within 14 days and we re-make your portraits in a different style free, or refund you in full. No forms, no fuss.</p></details>
             <details class="faq hidden-for-now"><summary>Can I print the portraits myself?</summary><p>Yes — files are print-ready at 300 DPI, sized for Christmas cards, canvas, and framed prints. Or skip the printer run and add the mug, canvas, or stocking from the gift shop and we handle production.</p></details>
-            <details class="faq" id="faq-cutoff"><summary>What is the Dec 20 cutoff?</summary><p>Dec 20, 2026 is the last day for printed gifts with Christmas delivery. Digital portraits are ready in 24 hours, right up to Dec 25.</p></details>
-            <details class="faq hidden-for-now" id="faq-shipping"><summary>Do you ship internationally?</summary><p>Digital portraits and downloads go anywhere instantly. Printed gifts are produced at facilities close to the recipient in 32 countries, which keeps international delivery fast and affordable.</p></details>
+            <details class="faq" id="faq-cutoff"><summary>What is the Dec 10 cutoff?</summary><p>Dec 10, 2026 is the last day for printed gifts with Christmas delivery. Digital portraits are ready in 24 hours, right up to Dec 25.</p></details>
+            <!-- CONTACT EMAIL SLOT (Fix 7, 2026-12-01): "How do I contact you?" FAQ entry — commented out until the owner confirms a monitored address. Do NOT invent one. Once confirmed, uncomment the entry below and replace [monitored address] with the real address in the answer.
+            <details class="faq" id="faq-contact"><summary>How do I contact you?</summary><p>Questions? Email [monitored address] — we reply within one day.</p></details> -->
+            <details class="faq hidden-for-now" id="faq-shipping"><summary>Do you ship internationally?</summary><p>Digital portraits and downloads go anywhere instantly. Printed gifts are made to order — order by Dec 10 for Christmas delivery.</p></details>
           </div>
         </div>
       </div>
@@ -793,7 +799,7 @@
               <span class="wordmark">Christmas Portrait Studio</span>
             </a>
             <p class="foot-about">Turn your family photo into a Christmas portrait — on canvas, mugs, cards and gifts, made to order.</p>
-            <p class="foot-about">Printed gifts: order by Dec 20 for Christmas. Digital portraits arrive in 24 hours.</p>
+            <p class="foot-about">Printed gifts: order by Dec 10 for Christmas. Digital portraits arrive in 24 hours.</p>
           </div>
           <nav class="foot-col" aria-label="Shop">
             <h3>Shop</h3>
@@ -810,21 +816,21 @@
             <ul>
               <li><a href="#faq-speed">How fast will I get my portraits?</a></li>
               <li><a href="#faq-guarantee">Love-It Guarantee</a></li>
-              <li><a href="#faq-cutoff">Dec 20 cutoff</a></li>
+              <li><a href="#faq-cutoff">Dec 10 cutoff</a></li>
               <li><a href="#faq-photo">What photo works best?</a></li>
             </ul>
           </nav>
         </div>
         <div class="foot-good">
-          <span><b>Portraits</b> $39 / $69 / $89</span>
+          <span><b>Portraits</b> $39 / $59 / $69</span>
           <span><b>24-hour</b> digital delivery</span>
-          <span><b>Printed gifts</b> — order by Dec 20 for Christmas</span>
-          <span><b>Digital instant</b> until Dec 25</span>
+          <span><b>Printed gifts</b> — order by Dec 10 for Christmas</span>
           <span><b>FREE Santa Letter</b> with every portrait</span>
           <span><b>Love-It Guarantee</b> — 14 days</span>
+          <!-- CONTACT EMAIL SLOT (Fix 7, 2026-12-01): no monitored contact address is known yet — do NOT invent one. Once the owner confirms a monitored address, insert this exact live copy here: "Questions? Email [monitored address] — we reply within one day." (show the address as a link; no phone number). -->
         </div>
         <div class="foot-policies">
-          <div><h3>Shipping</h3><p>Digital portraits are delivered by email within 24 hours; downloads are instant. Printed gifts are made to order — order by Dec 20 for Christmas delivery, and produced close to the recipient in 32 countries for international orders.</p></div>
+          <div><h3>Shipping</h3><p>Digital portraits are delivered by email within 24 hours; downloads are instant. Printed gifts are made to order — order by Dec 10 for Christmas delivery.</p></div>
           <div><h3>Returns</h3><p>Personalized items are final sale, except print defects — anything that arrives damaged or misprinted is replaced free. Portraits are covered by the Love-It Guarantee: a free re-make in a new style, or a full refund within 14 days.</p></div>
           <div><h3>Privacy</h3><p>Your photo is used only to make your portrait. It is never shared, never sold, and never used for anything else. Your email is used only to deliver your order and reply to it.</p></div>
         </div>
@@ -867,7 +873,7 @@
               <select id="packSelect">
                 <option value="portrait">Single — $39 · 3 portraits, 1 style</option>
                 <option value="family">Family Pack — $69 · 4 people, 6 portraits + canvas mockup</option>
-                <option value="giftpack">Gift Pack — $89 · portraits + printed mug</option>
+                <option value="giftpack">Gift Pack — $59 · portraits + printed mug</option>
               </select>
             </div>
             <div class="grid grid-2" style="gap:12px">
@@ -898,7 +904,7 @@
         <h2>Personalised printed gifts — your portrait, made for them</h2>
 
         <h3 class="subhead" style="font-size:1.45rem">Printed Gifts — your portrait, beautifully made</h3>
-        <p class="soft" style="max-width:44rem">Every design is printed only when ordered — no stock, no waste. Order printed gifts by <b>Dec 20</b> for Christmas delivery.</p>
+        <p class="soft" style="max-width:44rem">Every design is printed only when ordered — no stock, no waste. Order printed gifts by <b>Dec 10</b> for Christmas delivery.</p>
         <div class="filters" id="shopFilters" role="group" aria-label="Filter shop by recipient">
           <button class="filter-btn active" type="button" data-filter="all">All Products</button>
           <button class="filter-btn" type="button" data-filter="her">For Her</button>
@@ -1107,7 +1113,7 @@
       var PRODUCTS = {
         portrait:{name:"Personalized Christmas Portrait — Single", price:39},
         family:{name:"Family Pack Portrait (4 people, 6 portraits)", price:69},
-        giftpack:{name:"Gift Pack (Portraits + Mug)", price:89},
+        giftpack:{name:"Gift Pack (Portraits + Mug)", price:59},
         "card10-classic":{name:"Christmas Cards — Classic Red & Gold, 10-pack (5x7 folded, envelopes included)", price:49},
         "card25-classic":{name:"Christmas Cards — Classic Red & Gold, 25-pack (5x7 folded, envelopes included)", price:89},
         "card50-classic":{name:"Christmas Cards — Classic Red & Gold, 50-pack (5x7 folded, envelopes included)", price:149},
@@ -1162,26 +1168,26 @@
       var HOOD = "https://images-api.printify.com/mockup/6b0556def1ebf06a4d09b745/";
       var STOCK = "https://images-api.printify.com/mockup/6b0556ed3deddaecb50e23ac/45150/";
       var SHOP = [
-        {id:"mug", name:"Christmas Portrait Mug 11oz", price:29, fit:"contain", best:"Mom, coworkers, Secret Santa", cutoff:"Dec 15", cats:["her","him","home"], note:"Your portrait wrapped around a glossy 11oz mug. Four views — front, left, right and in-hand context.",
+        {id:"mug", name:"Christmas Portrait Mug 11oz", price:29, fit:"contain", best:"Mom, coworkers, Secret Santa", cutoff:"Dec 10", cats:["her","him","home"], note:"Your portrait wrapped around a glossy 11oz mug. Four views — front, left, right and in-hand context.",
           gallery:[{src:MUG+"front", label:"Front"},{src:MUG+"left", label:"Left"},{src:MUG+"right", label:"Right"},{src:MUG+"context", label:"In hand"}],
           alt:"White 11oz mug printed with a family Christmas portrait in a gold frame design"},
-        {id:"canvas", name:"Christmas Portrait Canvas", price:49, fit:"cover", best:"Mom, grandparents, the family wall", cutoff:"Dec 14", cats:["her","home"], note:"Gallery-wrapped canvas, wall-ready out of the box. The gift that becomes the room.",
+        {id:"canvas", name:"Christmas Portrait Canvas", price:49, fit:"cover", best:"Mom, grandparents, the family wall", cutoff:"Dec 10", cats:["her","home"], note:"Gallery-wrapped canvas, wall-ready out of the box. The gift that becomes the room.",
           img:IMG+"eea881b6-90fd-4485-aeef-f507eba96989", alt:"A Christmas portrait printed on a gallery canvas hanging above a sofa"},
-        {id:"stocking", name:"Christmas Portrait Stocking", price:34.99, fit:"contain", best:"New babies, newlyweds, the fireplace", cutoff:"Dec 15", cats:["kids","home"], note:"A soft white plush stocking with your portrait in a gold oval frame on the front — front print only, plush cuff and hanging loop.",
+        {id:"stocking", name:"Christmas Portrait Stocking", price:34.99, fit:"contain", best:"New babies, newlyweds, the fireplace", cutoff:"Dec 10", cats:["kids","home"], note:"A soft white plush stocking with your portrait in a gold oval frame on the front — front print only, plush cuff and hanging loop.",
           gallery:[{src:STOCK+"1530/christmas-portrait-stocking-personalized-family-portrait.jpg?camera_label=front", label:"Front"},{src:STOCK+"3346/christmas-portrait-stocking-personalized-family-portrait.jpg?camera_label=hanging", label:"Hanging"}],
           alt:"Soft white plush Christmas stocking printed with a family portrait in a gold oval frame"},
-        {id:"ornament", name:"Personalized Ornament", price:29, fit:"cover", best:"First Christmas, teachers, tree gifts", cutoff:"Dec 20", cats:["kids","home"], note:"Your portrait on a keepsake ornament — the one that goes on the tree every year from now on.",
+        {id:"ornament", name:"Personalized Ornament", price:29, fit:"cover", best:"First Christmas, teachers, tree gifts", cutoff:"Dec 10", cats:["kids","home"], note:"Your portrait on a keepsake ornament — the one that goes on the tree every year from now on.",
           img:IMG+"aa89a37e-3415-4d9e-a242-5067327454d9", alt:"A personalized Christmas ornament with a family portrait hanging on a tree"},
-        {id:"hoodie", name:"Christmas Portrait Hoodie", price:54, fit:"contain", best:"Partner, teens, cold December nights", cutoff:"Dec 14", cats:["her","him"], note:"Your portrait as a designed gold-frame chest print — not a pasted photo. Three colours, sizes S–2XL. $54 for S–XL, $57 for 2XL.", sizes:true,
+        {id:"hoodie", name:"Christmas Portrait Hoodie", price:54, fit:"contain", best:"Partner, teens, cold December nights", cutoff:"Dec 10", cats:["her","him"], note:"Your portrait as a designed gold-frame chest print — not a pasted photo. Three colours, sizes S–2XL. $54 for S–XL, $57 for 2XL.", sizes:true,
           gallery:[{src:HOOD+"33419/98424/christmas-portrait-hoodie-personalized-family-portrait.jpg?camera_label=front", label:"Forest Green"},{src:HOOD+"32920/98424/christmas-portrait-hoodie-personalized-family-portrait.jpg?camera_label=front", label:"Black"},{src:HOOD+"32880/98424/christmas-portrait-hoodie-personalized-family-portrait.jpg?camera_label=front", label:"Dark Heather"}],
           alt:"Hoodie with a family Christmas portrait in a gold circular frame printed on the chest"},
-        {id:"tote", name:"Christmas Tote", price:24, fit:"cover", best:"Her, teachers, market runs", cutoff:"Dec 16", cats:["her","home"], note:"A sturdy everyday tote carrying your portrait — groceries, gifts and market runs, but make it Christmas.",
+        {id:"tote", name:"Christmas Tote", price:24, fit:"cover", best:"Her, teachers, market runs", cutoff:"Dec 10", cats:["her","home"], note:"A sturdy everyday tote carrying your portrait — groceries, gifts and market runs, but make it Christmas.",
           img:IMG+"328e0b89-7923-4020-b227-c63aae640402", alt:"A Christmas tote bag printed with a family portrait"},
-        {id:"santaset", name:"Santa Letter + Portrait Gift Set", price:49, fit:"cover", best:"Kids 4–9 — the Christmas-morning moment", cutoff:"Dec 13", cats:["kids"], note:"A portrait of them in Snow Globe style plus a personal letter from Santa. The Christmas-morning moment, handled.",
+        {id:"santaset", name:"Santa Letter + Portrait Gift Set", price:49, fit:"cover", best:"Kids 4–9 — the Christmas-morning moment", cutoff:"Dec 10", cats:["kids"], note:"A portrait of them in Snow Globe style plus a personal letter from Santa. The Christmas-morning moment, handled.",
           img:IMG+"25bc2b2d-9646-409a-bc6d-e4cb1c0e63a4", alt:"Santa letter and portrait gift set with a certificate and festive packaging"},
-        {id:"pettee", name:"Christmas Portrait Tee", price:29, fit:"cover", best:"Your photo on a tee — family, kids, or the pet who runs the house", cutoff:"Dec 15", cats:["her","him","kids","pets"], note:"Your photo — pet, family, whoever runs the house — printed large on the chest of a deep-green tee.",
+        {id:"pettee", name:"Christmas Portrait Tee", price:29, fit:"cover", best:"Your photo on a tee — family, kids, or the pet who runs the house", cutoff:"Dec 10", cats:["her","him","kids","pets"], note:"Your photo — pet, family, whoever runs the house — printed large on the chest of a deep-green tee.",
           img:IMG+"512bd95c-5e81-4995-b165-ad7326715faa", alt:"A folded deep-green tee with a family Christmas portrait printed on the chest"},
-        {id:"phonecase", name:"Christmas Phone Case", price:24, fit:"cover", best:"Teens, stocking stuffers, last-minute gifts", cutoff:"Dec 16", cats:["her","him","kids"], note:"Your portrait on a protective phone case — a stocking stuffer they'll actually use every day.",
+        {id:"phonecase", name:"Christmas Phone Case", price:24, fit:"cover", best:"Teens, stocking stuffers, last-minute gifts", cutoff:"Dec 10", cats:["her","him","kids"], note:"Your portrait on a protective phone case — a stocking stuffer they'll actually use every day.",
           img:IMG+"3bd2e3a2-3ba8-46ce-88ab-f9e8bdd98480", alt:"A phone case printed with a family Christmas portrait"}
       ];
       function money(n){ return "$" + n.toFixed(2); }
@@ -1323,6 +1329,36 @@
 
       /* ---------- Cart ---------- */
       var cart = {};
+      /* FIX 6 (2026-12-01): the cart stays saved in this browser, as the
+         page promises ("Your order stays saved in your cart until you
+         are ready to pay"). Same key style and JSON + try/catch
+         discipline as cps_designs_v1 / cps_photos_v1. cartSave runs on
+         every renderCart() — every add, step and remove funnels through
+         it — and cartRestore runs once on load, before the first
+         render. Restore only trusts known product ids with a sane
+         whole quantity (ornaments capped at ORNAMENT_MAX, the rest at
+         99); anything unknown or invalid is dropped, never resurrected,
+         so a stale or tampered entry can never break cartTotals. */
+      var CART_LS = "cps_cart_v1";
+      function cartSave(){
+        try { localStorage.setItem(CART_LS, JSON.stringify(cart)); } catch(e){ /* storage full or unavailable — cart still works this visit */ }
+      }
+      function cartRestore(){
+        var stored;
+        try { stored = JSON.parse(localStorage.getItem(CART_LS) || "{}"); } catch(e){ return; }
+        if(!stored || typeof stored !== "object" || Array.isArray(stored)) return;
+        var clean = {};
+        Object.keys(stored).forEach(function(id){
+          if(!PRODUCTS[id]) return; /* unknown product — drop it */
+          var q = stored[id];
+          if(typeof q !== "number" || !isFinite(q)) return;
+          q = Math.floor(q);
+          if(q < 1) return;
+          clean[id] = (id === "ornament") ? Math.min(q, ORNAMENT_MAX) : Math.min(q, 99);
+        });
+        cart = clean;
+        if(clean.ornament) ornamentQty = clean.ornament; /* stepper matches the saved order */
+      }
       /* Ornaments: first $29, each extra $19, up to 10, same portrait. */
       var ORNAMENT_FIRST = 29, ORNAMENT_EXTRA = 19, ORNAMENT_MAX = 10;
       var ornamentQty = 1; // chosen with the stepper in the proof area
@@ -1365,6 +1401,7 @@
         return { sub:sub, disc:disc, total:sub-disc, count:count };
       }
       function renderCart(){
+        cartSave(); /* FIX 6: every cart change is saved in this browser */
         var t = cartTotals();
         document.getElementById("cartCount").textContent = t.count;
         document.getElementById("cartMiniTotal").textContent = t.total.toFixed(2);
@@ -1429,6 +1466,7 @@
         if(!t.count){ toast("Your cart is empty — add a portrait or gift first"); return; }
         toast("Checkout is not open yet — nothing is charged. Your total: " + money(t.total));
       });
+      cartRestore(); /* FIX 6: bring back the saved cart before the first paint */
       renderCart();
 
       /* ---------- Bundle builder ---------- */
@@ -1915,7 +1953,16 @@ var PV_STYLE_SETS = {
     }
   ]
 };
-      var STYLES = PV_STYLE_SETS.family;
+      /* FIX 3 (2026-12-01, 10X audit #6): offer only styles with a real
+         example image. 54 of 88 entries have img:null and would render
+         the same green placeholder tile. They stay in PV_STYLE_SETS (and
+         in the Worker's 92-style list) so the transform engine still
+         knows them — they are simply never offered as a tile, chip or
+         order-form radio. Verified counts: child 8/50, family 18/18,
+         pet 8/20 — 34 with art, 33 distinct images. */
+      function pvHasArt(s){ return !!(s && s.img && typeof s.img === "string" && s.img.indexOf("http") === 0); }
+      function pvArtStyles(list){ return (list || []).filter(pvHasArt); }
+      var STYLES = pvArtStyles(PV_STYLE_SETS.family);
       var stylePick = document.getElementById("stylePick");
       STYLES.forEach(function(s, i){
         var l = document.createElement("label");
@@ -1969,11 +2016,11 @@ var PV_STYLE_SETS = {
         document.getElementById("baDivider").style.left = this.value + "%";
       });
 
-      /* ---------- Countdown: Dec 20 printed-gift order cutoff ---------- */
-      var cutoff20 = new Date("2026-12-20T23:59:59");
+      /* ---------- Countdown: Dec 10 printed-gift order cutoff ---------- */
+      var cutoff10 = new Date("2026-12-10T23:59:59");
       function pad(n){ return String(n).padStart(2,"0"); }
       function tick(){
-        var diff = cutoff20 - new Date(); if(diff < 0) diff = 0;
+        var diff = cutoff10 - new Date(); if(diff < 0) diff = 0;
         document.getElementById("cdD").textContent = Math.floor(diff/86400000);
         document.getElementById("cdH").textContent = pad(Math.floor(diff/3600000)%24);
         document.getElementById("cdM").textContent = pad(Math.floor(diff/60000)%60);
@@ -2021,7 +2068,7 @@ var PV_STYLE_SETS = {
         mom:[["canvas","Portrait Canvas — $49"],["family","Family Pack Portrait — $69"],["planner","Christmas Planner — $17"]],
         dad:[["portrait","Single Portrait (Movie Poster) — $39"],["partygames","Party Games Mega Pack — $16"],["tvart","Frame TV Art Pack — $12"]],
         kids:[["milo","Milo and the Lost Star — $9"],["santakit","Santa Letter Kit — $12"],["cozycolor","Cozy Coloring — $7"]],
-        partner:[["giftpack","Gift Pack Portrait + Mug — $89"],["ultimate","Ultimate Bundle — $79"],["newyear","New Year Reset Workbook — $14"]],
+        partner:[["giftpack","Gift Pack Portrait + Mug — $59"],["ultimate","Ultimate Bundle — $79"],["newyear","New Year Reset Workbook — $14"]],
         pet:[["pettee","Pet Portrait Tee — $29"],["portrait","Portrait incl. your pet — $39"],["ornament","Personalized Ornament — $29"]],
         self:[["mandalas","Magical Mandalas — $7"],["newyear","New Year Reset — $14"],["portrait","Your Own Portrait — $39"]]
       };
@@ -2837,6 +2884,19 @@ var PV_STYLE_SETS = {
         var famInp = document.getElementById("pvFamilyName");
         if(famInp) famInp.addEventListener("input", function(){ pvSyncTransformBtn(); });
         function setStatus(t){ if(statusEl) statusEl.textContent = t; }
+        /* FIX 9 (2026-12-01): persistent free-transform counter beside the
+           button. It reads the same transforms_remaining the client
+           already receives from the server (null = no call made yet, so
+           the full 5 are left) and writes only #aiBudgetCount — setStatus
+           only ever touches #aiStatus, so no status message can overwrite
+           the counter. Called on every state change and once on load. */
+        function pvSyncBudgetCount(){
+          var el = document.getElementById("aiBudgetCount");
+          if(!el) return;
+          var remaining = (typeof CPSRestyle.getTransformsRemaining === "function") ? CPSRestyle.getTransformsRemaining() : null;
+          var n = (typeof remaining === "number") ? remaining : 5;
+          el.textContent = n + " free left today";
+        }
         /* A tile transform that ends without a ready/error state (stopped
            mid-call by a style, photo or mode change) must not leave its
            tile stuck on "Making…". */
@@ -2849,6 +2909,7 @@ var PV_STYLE_SETS = {
         var NOT_CONFIGURED = "Your AI portrait is made by our studio team \u2014 the style examples above show what yours will look like.";
         CPSRestyle.onState(function(s){
           lastStateName = s.state;
+          pvSyncBudgetCount(); /* FIX 9: counter follows every state change, proof sets included */
           /* While a 3-version proof set is running, its own callbacks
              own the UI — the per-version ready/error states must not
              flash the single-version handling (approval panel, mockups)
@@ -3329,6 +3390,7 @@ var PV_STYLE_SETS = {
           if(!endpointLive){ setStatus(NOT_CONFIGURED); }
           else { setStatus("AI Transform is live \u2014 5 free transforms a day."); }
         }).catch(function(){ endpointLive = false; setStatus(NOT_CONFIGURED); });
+        pvSyncBudgetCount(); /* FIX 9: counter shows 5 before any transform has run */
       })();
 
       /* ---------- Live Preview Studio (Phase 1 — client-side only) ---------- */
@@ -3495,6 +3557,52 @@ var PV_STYLE_SETS = {
         var c = pvGradeImage(srcImg, pvGradeDef(st), 880);
         pvGradeCache = { key:key, canvas:c };
         return c;
+      }
+      /* --- FIX 2 (2026-12-01): hero before/after slider shows the
+         visitor's own photo. Before = the active uploaded photo, graded
+         for the current style exactly as the gift mockups show it (raw
+         photo when the visitor picked "Your photo as-is"). After = the
+         visitor's finished portrait for the current style when one
+         exists, else the demo After. With no photo uploaded, both demo
+         images stay exactly as before. Called from pvRenderAll, which
+         every photo / style / mode / portrait change already runs
+         through — so upload, photo switch, restore from this browser,
+         style change and a new portrait all update the hero with no
+         extra hooks. The slider drag itself is untouched (baRange
+         handler). Memoised on object identity: a zoom tick or a
+         keystroke that re-renders changes nothing here, so no
+         re-encoding happens. */
+      var BA_DEMO_BEFORE = "", BA_DEMO_AFTER = "";
+      (function(){ var b = document.getElementById("baBeforeImg"), a = document.getElementById("baAfterImg"); if(b) BA_DEMO_BEFORE = b.src; if(a) BA_DEMO_AFTER = a.src; })();
+      var heroSyncMemo = { photo:null, style:"", original:false, ai:null, before:"", after:"" };
+      function pvSyncHeroSlider(){
+        var beforeImg = document.getElementById("baBeforeImg");
+        var afterImg = document.getElementById("baAfterImg");
+        if(!beforeImg || !afterImg || !BA_DEMO_BEFORE || !BA_DEMO_AFTER) return;
+        var ph = (typeof pvActivePhoto === "function") ? pvActivePhoto() : null;
+        var ai = (typeof pvAi !== "undefined" && pvAi && pvAi.style === pvStyle) ? pvAi : null;
+        var original = (typeof pvFeatOriginal !== "undefined") ? pvFeatOriginal : false;
+        if(ph === heroSyncMemo.photo && pvStyle === heroSyncMemo.style && original === heroSyncMemo.original && ai === heroSyncMemo.ai && heroSyncMemo.before){
+          if(beforeImg.src !== heroSyncMemo.before) beforeImg.src = heroSyncMemo.before;
+          if(afterImg.src !== heroSyncMemo.after) afterImg.src = heroSyncMemo.after;
+          return;
+        }
+        var beforeURL = BA_DEMO_BEFORE, afterURL = BA_DEMO_AFTER;
+        if(ph && ph.img && (ph.img.naturalWidth || ph.img.width)){
+          var rawURL = ph.url || ph.img.src || BA_DEMO_BEFORE;
+          if(original){ beforeURL = rawURL; }
+          else {
+            var graded = null;
+            try { graded = pvGradedPhoto(); } catch(e){ graded = null; }
+            if(graded && typeof graded.toDataURL === "function") beforeURL = graded.toDataURL("image/jpeg", 0.85);
+            else if(graded && graded.src) beforeURL = graded.src;
+            else beforeURL = rawURL;
+          }
+        }
+        if(ai && ai.dataURL) afterURL = ai.dataURL;
+        heroSyncMemo = { photo:ph, style:pvStyle, original:original, ai:ai, before:beforeURL, after:afterURL };
+        if(beforeImg.src !== beforeURL) beforeImg.src = beforeURL;
+        if(afterImg.src !== afterURL) afterImg.src = afterURL;
       }
       /* --- Finished AI portrait (R1, final round 2026-11-25) ---
          Once a transform succeeds, the AI portrait BECOMES the photo
@@ -3807,12 +3915,14 @@ var PV_STYLE_SETS = {
 
       var PV_STYLE_PLACEHOLDER_IMG = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27640%27%3E%3Crect%20width%3D%27480%27%20height%3D%27640%27%20fill%3D%27%2307180F%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27260%27%20r%3D%2752%27%20fill%3D%27none%27%20stroke%3D%27%23D4AF37%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27260%27%20r%3D%278%27%20fill%3D%27%23D4AF37%27%2F%3E%3Ctext%20x%3D%27240%27%20y%3D%27380%27%20font-family%3D%27Georgia%2C%20serif%27%20font-size%3D%2727%27%20fill%3D%27%23D4AF37%27%20text-anchor%3D%27middle%27%3EUpload%20your%20photo%3C%2Ftext%3E%3Ctext%20x%3D%27240%27%20y%3D%27420%27%20font-family%3D%27Georgia%2C%20serif%27%20font-size%3D%2727%27%20fill%3D%27%23D4AF37%27%20text-anchor%3D%27middle%27%3Eto%20see%20this%20look%3C%2Ftext%3E%3C%2Fsvg%3E";
       var PV_ORIGINAL_SIX = ["Classic Santa Snow", "Golden Christmas Movie Poster", "Cozy Fireplace", "Snow Globe", "Colombo Christmas", "Winter Royal"];
-      /* Which style list the tiles show: the mode's own set; Drawing and
-         Photo as-is keep the family styles as examples, as before. */
+      /* Which style list the tiles show: the mode's own set, art-bearing
+         styles only (Fix 3 — grade-only styles are never offered as
+         tiles). Drawing and Photo as-is keep the family styles as
+         examples, as before. */
       function pvStyleTileList(){
-        if(pvMode === "child") return PV_STYLE_SETS.child;
-        if(pvMode === "pet") return PV_STYLE_SETS.pet;
-        return PV_STYLE_SETS.family;
+        if(pvMode === "child") return pvArtStyles(PV_STYLE_SETS.child);
+        if(pvMode === "pet") return pvArtStyles(PV_STYLE_SETS.pet);
+        return pvArtStyles(PV_STYLE_SETS.family);
       }
       function pvRenderStyleTiles(){
         var grid = document.getElementById("pvStyleGrid");
@@ -3844,15 +3954,16 @@ var PV_STYLE_SETS = {
       function pvSyncStyleHeading(){
         var k = document.getElementById("pvStylesKicker"), hd = document.getElementById("pvStylesHeading");
         if(!k || !hd) return;
-        if(pvMode === "child"){ k.textContent = "Fifty Kids\u2019 Christmas Worlds"; hd.textContent = "Pick a world for your little one"; }
-        else if(pvMode === "pet"){ k.textContent = "Twenty Pet Christmas Personas"; hd.textContent = "Pick your pet\u2019s Christmas character"; }
+        if(pvMode === "child"){ k.textContent = "Eight Kids\u2019 Christmas Worlds"; hd.textContent = "Pick a world for your little one"; }
+        else if(pvMode === "pet"){ k.textContent = "Eight Pet Christmas Personas"; hd.textContent = "Pick your pet\u2019s Christmas character"; }
         else { k.textContent = "Eighteen Family Christmas Styles"; hd.textContent = "Pick the Christmas you want to live in"; }
       }
       /* Rebuild the Step 2 chips and the order-form style picker from the
-         current mode's set (chips omit the image for looks without an
-         example yet; radios check the currently selected style). */
+         current mode's set, art-bearing styles only (Fix 3 — looks
+         without an example image are not offered at all, so no chip or
+         radio is ever imageless); radios check the currently selected style. */
       function pvRebuildStylePickers(){
-        var list = (typeof PV_STYLE_SETS === "object" && PV_STYLE_SETS[pvMode]) || STYLES;
+        var list = pvArtStyles((typeof PV_STYLE_SETS === "object" && PV_STYLE_SETS[pvMode]) || STYLES);
         var chipsBox = document.getElementById("pvChips");
         if(chipsBox){
           chipsBox.innerHTML = "";
@@ -3905,7 +4016,8 @@ var PV_STYLE_SETS = {
           if(_toastEl) _toastEl.classList.remove("show");
           if(typeof toastTimer !== "undefined") clearTimeout(toastTimer);
           pvStyleByMode[_prevMode] = pvStyle; /* remember where the old mode left off */
-          var _first = (typeof PV_STYLE_SETS === "object" && PV_STYLE_SETS[pvMode] && PV_STYLE_SETS[pvMode][0]) ? PV_STYLE_SETS[pvMode][0].name : null;
+          var _firstList = pvArtStyles((typeof PV_STYLE_SETS === "object" && PV_STYLE_SETS[pvMode]) || []);
+          var _first = _firstList.length ? _firstList[0].name : null; /* Fix 3: a new mode starts on its first style WITH art */
           pvStyle = pvStyleByMode[pvMode] || _first; /* back to a visited mode = back to its last style; a new mode starts on its first look */
         }
         if(typeof pvRebuildStylePickers === "function") pvRebuildStylePickers();
@@ -4069,6 +4181,9 @@ var PV_STYLE_SETS = {
 
       /* --- zoom --- */
       document.getElementById("pvZoom").addEventListener("input", function(){ pvZoom = parseFloat(this.value); pvRenderAll(); });
+      /* FIX 1: Reset crop — back to zoom 1 with the photo centred, so a
+         visitor can always get every face back after zooming or dragging. */
+      document.getElementById("pvResetCrop").addEventListener("click", function(){ pvZoom = 1; pvOx = 0; pvOy = 0; document.getElementById("pvZoom").value = pvZoom; pvRenderAll(); });
 
       /* --- render engine --- */
       /* --- season overlays + print shading + mug warp (drawn on canvas, no canvas filter property) --- */
@@ -4282,7 +4397,10 @@ var PV_STYLE_SETS = {
         t.save();
         pvClipPath(t, win, W, H); t.clip();
         var iw = src.naturalWidth || src.width, ih = src.naturalHeight || src.height;
-        var scale = Math.max(W/iw, H/ih) * pvZoom;
+        /* FIX 1: contain-fit — the WHOLE photo fits inside the window
+           (letterboxed, centred), so no face is ever cut off at a frame
+           edge. Zoom below 1x shrinks it further; zoom above 1x crops in. */
+        var scale = Math.min(W/iw, H/ih) * pvZoom;
         var dw = iw*scale, dh = ih*scale;
         var dx = (W - dw)/2 + pvOx * W, dy = (H - dh)/2 + pvOy * H;
         t.drawImage(src, dx, dy, dw, dh);
@@ -4362,8 +4480,11 @@ var PV_STYLE_SETS = {
           if(typeof pvStickerPointerMove === "function" && pvStickerPointerMove(e)){ return; }
           if(!drag) return;
           var r = stage.getBoundingClientRect();
-          pvOx = Math.max(-0.6, Math.min(0.6, drag.ox + (e.clientX - drag.x) / r.width));
-          pvOy = Math.max(-0.6, Math.min(0.6, drag.oy + (e.clientY - drag.y) / r.height));
+          /* FIX 1: pan is clamped to half a window, so the photo can never
+             be dragged out of its window entirely — part of it always
+             stays visible, and Reset crop brings it all back. */
+          pvOx = Math.max(-0.5, Math.min(0.5, drag.ox + (e.clientX - drag.x) / r.width));
+          pvOy = Math.max(-0.5, Math.min(0.5, drag.oy + (e.clientY - drag.y) / r.height));
           pvRenderAll();
         });
         stage.addEventListener("pointerup", function(){ if(typeof pvStickerPointerUp === "function") pvStickerPointerUp(); drag = null; });
@@ -4436,13 +4557,13 @@ var PV_STYLE_SETS = {
       ];
       /* TRUE displayed photo rect (stage px) for the featured preview.
          Returns {x, y, w, h, vx0, vx1, vy0, vy1}: (x,y,w,h) is the ACTUAL
-         DRAWN photo rect (which may extend past the window — the mug window
-         cover-draws the photo, so only photo-x 0.278-0.722 is visible) and
+         DRAWN photo rect — FIX 1 contain-fit, so the whole photo fits
+         inside the window and the full photo (0..1) is visible — and
          (vx0,vx1,vy0,vy1) is the visible photo-fraction range inside it.
          Stickers are stored as photo fractions and converted through THIS
          rect at render/drag time, never against the window or the stage.
-         No scene: the rect is derived from pvDrawWindow's own cover math
-         (same Wc/Hc, scale, dx/dy, pvZoom/pvOx/pvOy), mapped from window-
+         No scene: the rect is derived from pvDrawWindow's own contain-fit
+         math (same Wc/Hc, scale, dx/dy, pvZoom/pvOx/pvOy), mapped from window-
          canvas px to stage px via the window's stage fractions. Scene: the
          contain-fit rect recorded by pvScenePhoto / pvSceneSnowGlobe
          (bounds [0,1]x[0,1] — scenes show the whole photo). Returns null
@@ -4474,7 +4595,8 @@ var PV_STYLE_SETS = {
         var aspect = (natW && natH) ? (win.h / 100 * natH) / (win.w / 100 * natW) : (win.h / win.w);
         var Wc = 440, Hc = Math.max(40, Math.round(440 * aspect));
         var heroH = (p.custom === "nicelist") ? Math.round(Hc * 0.60) : Hc;
-        var scale = Math.max(Wc / iw, heroH / ih) * pvZoom;
+        /* FIX 1: same contain-fit as pvDrawWindow, so stickers map onto the photo as drawn. */
+        var scale = Math.min(Wc / iw, heroH / ih) * pvZoom;
         var dw = iw * scale, dh = ih * scale;
         var dx = (Wc - dw) / 2 + pvOx * Wc, dy = (heroH - dh) / 2 + pvOy * heroH;
         var wx0 = win.x / 100 * w, wy0 = win.y / 100 * h, wwS = win.w / 100 * w, whS = win.h / 100 * h;
@@ -5595,6 +5717,7 @@ var PV_STYLE_SETS = {
         pvFeatList = pvBuildWins(pvFeatWins, pvProd(pvFeatured), pvFeatImg, !pvFeatOriginal);
         if(typeof pvRenderScene === "function") pvRenderScene();
         if(typeof certPaint === "function") certPaint();
+        if(typeof pvSyncHeroSlider === "function") pvSyncHeroSlider(); /* FIX 2: hero slider follows the visitor's photo/portrait */
       }
       /* order-form thumbnail: same Christmas warmth grade as the Studio, so the two never contradict */
       function pvPaintOrderThumb(){
@@ -5927,7 +6050,8 @@ var PV_STYLE_SETS = {
         ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.clip();
         if(src){
           var iw = src.naturalWidth || src.width, ih = src.naturalHeight || src.height;
-          var sc = Math.max(gr * 2 / iw, gr * 2 / ih);
+          /* FIX 1: contain-fit inside the globe — the whole photo fits, never cropped at the edges. */
+          var sc = Math.min(gr * 2 / iw, gr * 2 / ih);
           var dw = iw * sc, dh = ih * sc;
           ctx.drawImage(src, gx - dw/2, gy - dh/2, dw, dh);
         } else {
@@ -6040,7 +6164,8 @@ var PV_STYLE_SETS = {
         var tmp = document.createElement("canvas"); tmp.width = W; tmp.height = heroH;
         var t = tmp.getContext("2d");
         var iw = src.naturalWidth || src.width, ih = src.naturalHeight || src.height;
-        var scale = Math.max(W/iw, heroH/ih) * pvZoom;
+        /* FIX 1: contain-fit, like pvDrawWindow — the whole photo fits in the hero area. */
+        var scale = Math.min(W/iw, heroH/ih) * pvZoom;
         var dw = iw*scale, dh = ih*scale;
         t.drawImage(src, (W - dw)/2 + pvOx * W, (heroH - dh)/2 + pvOy * heroH, dw, dh);
         if(graded !== false && !useAi) pvApplyOverlays(t, {x:0, y:0, w:100, h:100, shape:"rect"}, W, heroH);
@@ -6057,7 +6182,8 @@ var PV_STYLE_SETS = {
         var gx = 34 + gr, gy = cy + certH/2;
         ctx.save();
         ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.clip();
-        var sc2 = Math.max(gr * 2 / iw, gr * 2 / ih);
+        /* FIX 1: contain-fit inside the little globe — the whole photo fits, never cropped at the edges. */
+        var sc2 = Math.min(gr * 2 / iw, gr * 2 / ih);
         ctx.drawImage(src, gx - iw*sc2/2, gy - ih*sc2/2, iw*sc2, ih*sc2);
         ctx.restore();
         ctx.strokeStyle = "#D4AF37"; ctx.lineWidth = 3;
@@ -6245,7 +6371,8 @@ var PV_STYLE_SETS = {
             var entry = { img:im, url:d.photo, fileName:"saved-design", label:d.photoLabel || "Family" };
             if(pvPhotos.length >= 3){ pvPhotos[pvActive < 0 ? 0 : pvActive] = entry; pvActive = pvActive < 0 ? 0 : pvActive; }
             else { pvPhotos.push(entry); pvActive = pvPhotos.length - 1; }
-            pvZoom = d.zoom || 1; pvOx = d.ox || 0; pvOy = d.oy || 0;
+            /* FIX 1: keep a reopened saved design inside the new zoom/pan limits. */
+            pvZoom = Math.max(0.5, Math.min(2, d.zoom || 1)); pvOx = Math.max(-0.5, Math.min(0.5, d.ox || 0)); pvOy = Math.max(-0.5, Math.min(0.5, d.oy || 0));
             document.getElementById("pvZoom").value = pvZoom;
             pvFavs = {};
             (d.products || []).forEach(function(pid){ pvFavs[pid.indexOf("hoodie") === 0 ? "hoodie" : pid] = true; });
