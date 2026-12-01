@@ -42,6 +42,8 @@
       /* Announcement + nav */
       /* Anchor jumps must clear the sticky header (about 60px on desktop, taller when the links wrap on a phone). */
       html{ scroll-padding-top:100px; }
+      section[id]{ scroll-margin-top:120px; }
+      @media (max-width:880px){ section[id]{ scroll-margin-top:160px; } }
       nav.top{ position:sticky; top:0; z-index:50; background:var(--green); color:var(--cream); box-shadow:0 4px 18px rgba(0,0,0,.25); }
       nav.top .wrap{ display:flex; align-items:center; gap:14px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; }
       .brand{ display:flex; align-items:center; gap:11px; text-decoration:none; }
@@ -79,9 +81,9 @@
       .ba{ background:#0A2013; border:1px solid rgba(212,175,55,.35); border-radius:18px; padding:14px; box-shadow:var(--shadow); }
       .ba-stage{ position:relative; border-radius:12px; overflow:hidden; aspect-ratio:4/3.4; background:#0E2A1A; }
       .ba-photo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%; }
-      .ba-after-wrap{ position:absolute; inset:0; }
-      .ba-tag{ position:absolute; z-index:5; background:rgba(4,16,10,.72); color:#FFF; font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.3rem .7rem; border-radius:999px; top:14px; right:14px; white-space:nowrap; pointer-events:none; }
-      .ba-tag.after{ background:var(--gold); color:#23180A; left:14px; right:auto; top:14px; }
+      .ba-before-wrap{ position:absolute; inset:0; }
+      .ba-tag{ position:absolute; z-index:5; background:rgba(4,16,10,.72); color:#FFF; font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.3rem .7rem; border-radius:999px; top:14px; left:14px; white-space:nowrap; pointer-events:none; }
+      .ba-tag.after{ background:var(--gold); color:#23180A; right:14px; left:auto; top:14px; }
       @media (max-width:520px){ .ba-tag{ font-size:.68rem; } }
       .ba-divider{ position:absolute; top:0; bottom:0; width:3px; background:var(--gold); z-index:4; box-shadow:0 0 12px rgba(0,0,0,.5); }
       .ba input[type=range]{ width:100%; margin-top:12px; accent-color:var(--gold); min-height:36px; }
@@ -89,8 +91,12 @@
       /* Cards & grids */
       .grid{ display:grid; gap:18px; }
       .grid-3{ grid-template-columns:repeat(3,1fr); }
+      .grid-4{ grid-template-columns:repeat(4,1fr); }
+      @media (max-width:1100px){ .grid-4{ grid-template-columns:repeat(2,1fr); } }
+      .packs-grid{ display:flex; flex-wrap:wrap; gap:18px; justify-content:center; }
+      .packs-grid .card{ flex:1 1 300px; max-width:400px; }
       .grid-2{ grid-template-columns:repeat(2,1fr); }
-      @media (max-width:880px){ .grid-3,.grid-2{ grid-template-columns:1fr; } }
+      @media (max-width:880px){ .grid-3,.grid-2,.grid-4{ grid-template-columns:1fr; } }
       .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:0 4px 14px rgba(7,24,15,.06); }
       .card.pop{ border:2px solid var(--gold); position:relative; }
       .pop-tag{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--gold); color:#23180A; font-weight:700; font-size:.8rem; padding:.25rem .9rem; border-radius:999px; white-space:nowrap; }
@@ -103,7 +109,6 @@
       .style-card.pv-making{ outline:2px dashed var(--gold); outline-offset:-2px; }
       .style-card:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
       .style-card.pv-your-photo{ outline:2px solid var(--gold); outline-offset:-2px; }
-      .style-new{ display:inline-block; background:var(--gold); color:#23180A; font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:.25rem .6rem; border-radius:999px; margin-left:6px; vertical-align:middle; }
       .pv-modes{ display:flex; gap:8px; flex-wrap:wrap; }
       .pv-mode-btn{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:.55rem 1.1rem; font-family:inherit; font-weight:700; cursor:pointer; font-size:.95rem; min-height:44px; }
       .pv-mode-btn.active{ background:var(--green); color:var(--gold); border-color:var(--green); }
@@ -394,23 +399,24 @@
               <div class="countdown" role="timer" aria-label="Countdown to December 10 2026 printed-gift order cutoff">
                 <div class="cd-cell"><b id="cdD">–</b><span>Days</span></div>
                 <div class="cd-cell"><b id="cdH">–</b><span>Hours</span></div>
-                <div class="cd-cell"><b id="cdM">–</b><span>Mins</span></div>
-                <div class="cd-cell"><b id="cdS">–</b><span>Secs</span></div>
               </div>
             </div>
           </div>
           <div class="trust-row">
+            <span>Approved before you pay</span>
+            <span>Checked by a real person</span>
             <span>Ready in 24 hours</span>
+            <span>Love-It Guarantee — 14 days</span>
           </div>
         </div>
         <figure class="ba" style="margin:0">
           <div class="ba-stage">
-            <img class="ba-photo" id="baBeforeImg" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/845120af-7d2d-486b-b9e3-7cc81d523688" alt="Before — an ordinary family snapshot, the kind of photo you already have on your phone" width="1280" height="853" />
-            <div class="ba-after-wrap" id="baAfterWrap" style="clip-path:inset(0 45% 0 0)">
-              <img class="ba-photo" id="baAfterImg" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/0886807c-a54f-4e96-87a1-f05769c261cd" alt="After — AI-transformed Christmas portrait: the same family in Santa hats and heirloom Fair Isle by a lit Christmas tree" width="1280" height="853" />
+            <img class="ba-photo" id="baAfterImg" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/0886807c-a54f-4e96-87a1-f05769c261cd" alt="After — AI-transformed Christmas portrait: the same family in Santa hats and heirloom Fair Isle by a lit Christmas tree" width="768" height="1024" />
+            <div class="ba-before-wrap" id="baBeforeWrap" style="clip-path:inset(0 45% 0 0)">
+              <img class="ba-photo" id="baBeforeImg" src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/43ebc01c-fb23-48fc-a0d5-7e679b82c4ab" alt="Before — an ordinary family snapshot, the kind of photo you already have on your phone" width="1920" height="1280" />
             </div>
-            <span class="ba-tag after">After · Delivered in 24h</span>
             <span class="ba-tag">Before · Your photo</span>
+            <span class="ba-tag after">After · Delivered in 24h</span>
             <div class="ba-divider" id="baDivider" style="left:55%"></div>
           </div>
           <input type="range" id="baRange" min="5" max="95" value="55" aria-label="Slide to compare before and after portrait" />
@@ -613,7 +619,7 @@
         <p class="kicker">Christmas Cards</p>
         <h2>Your family, on every card you send</h2>
         <p class="soft" style="max-width:46rem">5×7 cards with your portrait on the front and your message inside. Envelopes included. Pick a design, pick a pack, add it to your order.</p>
-        <div class="grid grid-3" style="margin-top:22px">
+        <div class="grid grid-4" style="margin-top:22px">
           <div class="card card-design">
             <img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/ad8df902-0c24-483e-9723-b1548a542640" alt="Classic Red and Gold Christmas card — your family portrait in a deep red and gold frame" loading="lazy" />
             <h3 style="margin-top:12px">Classic Red &amp; Gold — folded</h3>
@@ -678,7 +684,7 @@
       <div class="wrap">
         <p class="kicker">Packs</p>
         <h2>Simple packs. One price each.</h2>
-        <div class="grid grid-3" style="margin-top:26px">
+        <div class="packs-grid" style="margin-top:26px">
           <div class="card">
             <h3>Portrait</h3>
             <p><span class="serif" style="font-size:2.2rem;font-weight:800">$39</span></p>
@@ -695,8 +701,8 @@
           <div class="card">
             <h3>Gift Pack</h3>
             <p><span class="serif" style="font-size:2.2rem;font-weight:800">$59</span></p>
-            <p class="soft">Portraits, plus your portrait on a mug.</p>
-            <button class="btn btn-red" type="button" data-add="giftpack" style="width:100%">Add Gift Pack — $59</button>
+            <p class="soft">3 portraits in 1 style, plus your portrait on a mug.</p>
+            <button class="btn btn-green" type="button" data-add="giftpack" style="width:100%">Add Gift Pack — $59</button>
           </div>
           <div class="card">
             <h3>Card Pack</h3>
@@ -722,7 +728,7 @@
         <p class="soft" style="max-width:46rem">Type their name, add their photo, and see their certificate come alive.</p>
         <figure style="margin:20px 0 0">
           <img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/b9077d44-d55a-433d-90a6-1ef79d51a68a" alt="A child holding her personalised Nice List certificate from Santa, smiling by the fireplace" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 34px rgba(7,24,15,.28)" loading="lazy" />
-          <figcaption class="soft" style="margin-top:10px">Emma holding her own Nice List certificate.</figcaption>
+          <figcaption class="soft" style="margin-top:10px">Your child holding their own Nice List certificate.</figcaption>
         </figure>
         <div class="card" style="margin-top:20px">
           <div class="grid grid-2" style="gap:20px;align-items:start">
@@ -739,13 +745,13 @@
                 <li><span>Personalized certificate — their name in gold, their photo in the snow globe</span><b>Live preview</b></li>
                 <li><span>Print-ready PDF — crisp, watermark-free, print as many times as you like</span><b>$12 kit</b></li>
                 <li><span>Their portrait holding the certificate — framed canvas or digital portrait</span><b>$49 / $39</b></li>
-                <li><span>A personal letter from Santa, written just for them</span><b>Included</b></li>
+                <li><span>A personal letter from Santa, written just for them</span><b>Free with every portrait pack</b></li>
               </ul>
               <p style="margin-top:14px"><b>Printed gifts: order by Dec 10</b> <span class="soft">for Christmas delivery. Digital portraits arrive in 24 hours.</span></p>
             </div>
             <div>
               <canvas id="certCanvas" width="880" height="620" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 34px rgba(7,24,15,.28)" role="img" aria-label="Personalized Nice List certificate preview"></canvas>
-              <p class="soft" style="font-size:.9rem;margin-top:10px">This is your preview — watermarked and low-resolution so it can't be printed from the screen. The version you buy is crisp, watermark-free, and delivered instantly.</p>
+              <p class="soft" style="font-size:.9rem;margin-top:10px">This is your preview — watermarked and low-resolution so it can't be printed from the screen. The version you buy is crisp, watermark-free, and delivered by email within 24 hours — once it arrives, the download is instant.</p>
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
@@ -796,13 +802,13 @@
             <details class="faq" id="faq-cutoff"><summary>What is the Dec 10 cutoff?</summary><p>Dec 10, 2026 is the last day for printed gifts with Christmas delivery. Digital portraits are ready in 24 hours, right up to Dec 25.</p></details>
             <!-- CONTACT EMAIL SLOT (Fix 7, 2026-12-01): "How do I contact you?" FAQ entry — commented out until the owner confirms a monitored address. Do NOT invent one. Once confirmed, uncomment the entry below and replace [monitored address] with the real address in the answer.
             <details class="faq" id="faq-contact"><summary>How do I contact you?</summary><p>Questions? Email [monitored address] — we reply within one day.</p></details> -->
-            <details class="faq hidden-for-now" id="faq-shipping"><summary>Do you ship internationally?</summary><p>Digital portraits and downloads go anywhere instantly. Printed gifts are made to order — order by Dec 10 for Christmas delivery.</p></details>
+            <details class="faq hidden-for-now" id="faq-shipping"><summary>Do you ship internationally?</summary><p>Digital portraits are delivered by email within 24 hours; other downloads are instant. Printed gifts are made to order — order by Dec 10 for Christmas delivery.</p></details>
           </div>
         </div>
       </div>
     </section>
     <!-- ============ 8 · FOOTER ============ -->
-    <section id="puzzles" style="padding-top:0">
+    <section id="puzzles" style="padding-top:0;padding-bottom:0">
       <div class="wrap">
         <p class="kicker">Christmas Puzzles</p>
         <h2>Christmas puzzles — quiet evenings, together</h2>
@@ -844,16 +850,16 @@
           </nav>
         </div>
         <div class="foot-good">
-          <span><b>Portraits</b> $39 / $59 / $69</span>
+          <span><b>Packs</b> $39 · $59 · $69 · $149</span>
           <span><b>24-hour</b> digital delivery</span>
           <span><b>Printed gifts</b> — order by Dec 10 for Christmas</span>
-          <span><b>FREE Santa Letter</b> with every portrait</span>
+          <span><b>Free digital Santa Letter</b> with every portrait pack</span>
           <span><b>Love-It Guarantee</b> — 14 days</span>
           <!-- CONTACT EMAIL SLOT (Fix 7, 2026-12-01): no monitored contact address is known yet — do NOT invent one. Once the owner confirms a monitored address, insert this exact live copy here: "Questions? Email [monitored address] — we reply within one day." (show the address as a link; no phone number). -->
         </div>
         <div class="foot-policies">
           <div><h3>Shipping</h3><p>Digital portraits are delivered by email within 24 hours; downloads are instant. Printed gifts are made to order — order by Dec 10 for Christmas delivery.</p></div>
-          <div><h3>Returns</h3><p>Personalized items are final sale, except print defects — anything that arrives damaged or misprinted is replaced free. Portraits are covered by the Love-It Guarantee: a free re-make in a new style, or a full refund within 14 days.</p></div>
+          <div><h3>Returns</h3><p>Personalized items are made just for you, so they can't be resold — but the Love-It Guarantee still stands: if you don't love your portraits, we re-make them in a different style free, or refund you in full, within 14 days. Anything that arrives damaged or misprinted is always re-made or refunded.</p></div>
           <div><h3>Privacy</h3><p>Your photo is used only to make your portrait. It is never shared, never sold, and never used for anything else. Your email is used only to deliver your order and reply to it.</p></div>
         </div>
         <p style="font-size:.88rem;margin:22px 0 0">© 2026 Christmas Portrait Studio · christmasportrait.store</p>
@@ -912,7 +918,7 @@
             <div class="row"><span>Style</span><b id="sumStyle">Classic Santa Snow</b></div>
             <div class="row"><span>Portraits</span><b id="sumCount">3 portraits</b></div>
             <div class="row"><span>Delivery</span><b>Within 24 hours</b></div>
-            <div class="row"><span>Santa Letter</span><span class="free">FREE with every portrait</span></div>
+            <div class="row"><span>Digital Santa Letter</span><span class="free">FREE with every portrait pack</span></div>
             <div class="row total"><span>Total</span><span id="sumTotal">$39.00</span></div>
             <p style="font-size:.9rem;color:#DCD2B2;margin-top:12px">Covered by the Love-It Guarantee: if you don't love your portraits, we re-make them in a new style or refund you — no forms, no fuss.</p>
           </aside>
@@ -1067,9 +1073,9 @@
         <div class="hidden-for-now">
         <div class="card pop" style="margin-top:34px;padding:30px"><span class="pop-tag">BEST VALUE</span>
           <p class="kicker">The Ultimate Bundle</p><h2>The Ultimate Christmas Bundle — $79</h2>
-          <p class="soft">Everything digital in the studio, in one instant download. One gift that covers kids, family, parties, planning and the portrait they'll keep forever.</p>
+          <p class="soft">Everything digital in the studio, in one download — downloads are instant, and your portrait is ready in 24 hours. One gift that covers kids, family, parties, planning and the portrait they'll keep forever.</p>
           <div class="grid grid-2" style="gap:20px;margin-top:14px"><div><ul class="value-stack"><li><span>Portrait Studio — Single</span><b>$39</b></li><li><span>All 3 Kids Books</span><b>$19</b></li><li><span>All 3 Coloring Books</span><b>$15</b></li><li><span>Santa Letter + Certificate Kit</span><b>$12</b></li><li><span>24-Day Advent Activity Cards</span><b>$14</b></li><li><span>Party Games Mega Pack</span><b>$16</b></li><li><span>Christmas Planner Bundle</span><b>$17</b></li><li><span><b>Total value</b></span><b>$132</b></li></ul></div>
-          <div style="text-align:center;background:var(--surface2);border-radius:14px;padding:22px"><p class="soft" style="margin:0">Total value $132</p><p class="serif" style="font-size:3rem;font-weight:800;margin:4px 0">$79</p><p class="save-line">You save $53</p><button class="btn btn-red" type="button" data-add="ultimate" style="width:100%;font-size:1.1rem">Add Ultimate Bundle — $79</button><p class="soft" style="font-size:.88rem;margin-top:8px">Instant delivery · Print at home · Giftable in 2 minutes</p></div></div>
+          <div style="text-align:center;background:var(--surface2);border-radius:14px;padding:22px"><p class="soft" style="margin:0">Total value $132</p><p class="serif" style="font-size:3rem;font-weight:800;margin:4px 0">$79</p><p class="save-line">You save $53</p><button class="btn btn-red" type="button" data-add="ultimate" style="width:100%;font-size:1.1rem">Add Ultimate Bundle — $79</button><p class="soft" style="font-size:.88rem;margin-top:8px">Downloads instant · Portrait ready in 24 hours · Print at home · Giftable in 2 minutes</p></div></div>
         </div>
 
         <div class="grid grid-3" style="margin-top:18px">
@@ -1122,7 +1128,7 @@
       <div class="cart-foot">
         <div class="row"><span>Subtotal</span><span id="ctSub">$0.00</span></div>
         <div class="row discount"><span>Bundle savings</span><span id="ctDisc">−$0.00</span></div>
-        <div class="row"><span>Santa Letter (with any portrait)</span><span style="color:#1E7A34;font-weight:700">FREE</span></div>
+        <div class="row"><span>Digital Santa Letter (with any portrait pack)</span><span style="color:#1E7A34;font-weight:700">FREE</span></div>
         <div class="row total"><span>Total</span><span id="ctTotal">$0.00</span></div>
         <button class="btn btn-green" type="button" id="checkoutBtn" style="width:100%;margin-top:10px">Checkout</button>
         <p class="checkout-note">Secure payment opens soon — your picks stay saved in your order.</p>
@@ -1285,7 +1291,7 @@
           if(p.pieces){
             html += '<div class="size-row"><label for="pieces-' + p.id + '">Pieces</label><select id="pieces-' + p.id + '" data-pieces><option value="252">252 pieces — $49</option><option value="500">500 pieces — $59</option><option value="1000">1000 pieces — $69</option></select></div>';
           }
-          html += '<p class="meta-line"><b>Best for:</b> ' + p.best + '<br /><b>Order by:</b> ' + p.cutoff + ' for Christmas delivery</p>' +
+          html += '<p class="meta-line"><b>Best for:</b>&nbsp;' + p.best + '<br /><b>Order by:</b>&nbsp;' + p.cutoff + ' for Christmas delivery</p>' +
             '<button class="btn btn-green" type="button" data-add="' + p.id + '">Add to Cart — ' + money(p.price) + '</button></div>';
           el.innerHTML = html;
           shopGrid.appendChild(el);
@@ -1440,7 +1446,7 @@
             '<div><span class="serif" style="font-size:1.55rem;font-weight:800" data-price>$49.00</span></div>' +
             '<p class="soft" style="margin:0">A premium jigsaw in a gift-ready tin — the picture on the box is the finished scene. Pick your piece count.</p>' +
             '<div class="size-row"><label for="pz-' + p.id + '">Pieces</label><select id="pz-' + p.id + '" data-pieces><option value="252">252 pieces — $49</option><option value="500">500 pieces — $59</option><option value="1000">1000 pieces — $69</option></select></div>' +
-            '<p class="meta-line"><b>Best for:</b> ' + p.best + '<br /><b>Order by:</b> Dec 10 for Christmas delivery</p>' +
+            '<p class="meta-line"><b>Best for:</b>&nbsp;' + p.best + '<br /><b>Order by:</b>&nbsp;Dec 10 for Christmas delivery</p>' +
             '<button class="btn btn-green" type="button" data-add="' + p.id + '">Add to Cart — $49.00</button></div>';
           puzzleGrid.appendChild(el);
         });
@@ -1964,7 +1970,7 @@ var PV_STYLE_SETS = {
     {
       "name": "Golden Hour Snow",
       "blurb": "Alpine knits and low golden sun, snowballs and rosy cheeks.",
-      "img": "https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/5ec170e9-c714-4a68-abe0-128114f31b6d"
+      "img": "https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/5b50beda-18cd-4805-b33e-cf6141223aeb"
     },
     {
       "name": "Aurora Night",
@@ -2137,7 +2143,7 @@ var PV_STYLE_SETS = {
         if(!addToCart(pack, true)) return;
         box.innerHTML = "<b>Order preview created, " + name.split(" ")[0] + ".</b><br />" +
           PACKS[pack].label + " · " + style + " · " + money(PRODUCTS[pack].price) + " — added to your cart.<br />" +
-          "Your portraits would be delivered to <b>" + email + "</b> within 24 hours, with your free Santa Letter.";
+          "Your portraits would be delivered to <b>" + email + "</b> within 24 hours, with your free digital Santa Letter.";
         box.classList.add("show");
         box.scrollIntoView({ behavior:"smooth", block:"center" });
       });
@@ -2145,7 +2151,7 @@ var PV_STYLE_SETS = {
       /* ---------- Before / after slider ---------- */
       var baRange = document.getElementById("baRange");
       baRange.addEventListener("input", function(){
-        document.getElementById("baAfterWrap").style.clipPath = "inset(0 " + (100 - this.value) + "% 0 0)";
+        document.getElementById("baBeforeWrap").style.clipPath = "inset(0 " + (100 - this.value) + "% 0 0)";
         document.getElementById("baDivider").style.left = this.value + "%";
       });
 
@@ -2156,10 +2162,8 @@ var PV_STYLE_SETS = {
         var diff = cutoff10 - new Date(); if(diff < 0) diff = 0;
         document.getElementById("cdD").textContent = Math.floor(diff/86400000);
         document.getElementById("cdH").textContent = pad(Math.floor(diff/3600000)%24);
-        document.getElementById("cdM").textContent = pad(Math.floor(diff/60000)%60);
-        document.getElementById("cdS").textContent = pad(Math.floor(diff/1000)%60);
       }
-      tick(); setInterval(tick, 1000);
+      tick(); setInterval(tick, 60000); /* days + hours only — no ticking seconds */
 
       /* ---------- Snow ---------- */
       (function(){
@@ -4083,7 +4087,7 @@ var PV_STYLE_SETS = {
           card.className = "style-card"; card.setAttribute("data-style", s.name);
           if(!s.img) card.setAttribute("data-no-example", "1");
           var img = s.img || PV_STYLE_PLACEHOLDER_IMG;
-          var badge = PV_ORIGINAL_SIX.indexOf(s.name) === -1 ? ' <span class="style-new">New</span>' : "";
+          var badge = ""; /* NEW badges removed 2026-12-01: 12 of 18 tiles carried one, so it meant nothing. */
           card.innerHTML = '<div class="style-art"><img src="' + img + '" alt="' + s.name.replace(/"/g, "&quot;") + ' style example \u2014 ' + s.blurb.replace(/"/g, "&quot;") + '" loading="lazy" /></div><div class="style-body"><h3>' + n + ' \u00b7 ' + s.name + badge + '</h3><p>' + s.blurb + '</p><span class="style-example">Upload your photo to see this look</span></div>';
           /* Tap the tile, make the real portrait (2026-11-25): one AI call
              for this style — see pvTapStyleTile in the AI wiring below.
@@ -4271,7 +4275,7 @@ var PV_STYLE_SETS = {
         var box = document.getElementById("pvTabs");
         box.innerHTML = "";
         document.getElementById("pvRemoveBtn").style.display = pvPhotos.length ? "" : "none";
-        if(!pvPhotos.length){ box.innerHTML = '<span class="soft" style="font-size:.92rem">No photo yet — upload one and every gift below updates instantly.</span>'; return; }
+        if(!pvPhotos.length){ box.innerHTML = '<span class="soft" style="font-size:.92rem">No photo yet — upload one and every gift below updates instantly with your preview; your finished portrait is ready in 24 hours.</span>'; return; }
         pvPhotos.forEach(function(p, i){
           var tab = document.createElement("span");
           tab.className = "pv-tab" + (i === pvActive ? " active" : "");
@@ -6098,7 +6102,7 @@ var PV_STYLE_SETS = {
           if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
         }
         ctx.closePath();
-        ctx.fillStyle = "#D81E26"; ctx.fill();
+        ctx.fillStyle = "#07180F"; ctx.fill();
         ctx.strokeStyle = "#D4AF37"; ctx.lineWidth = 2.5; ctx.stroke();
         ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
         ctx.font = "700 " + Math.round(r * 0.24) + "px Jost, sans-serif";
@@ -6277,8 +6281,8 @@ var PV_STYLE_SETS = {
         certReindeer(ctx, 810, 555, 0.85);
         /* elf peeking in from the right edge */
         certElf(ctx, 874, 300, 1.0);
-        /* "SHOW YOUR FRIENDS!" starburst, top-right */
-        certStarburst(ctx, 800, 112, 36, ["SHOW", "YOUR", "FRIENDS!"]);
+        /* Small quiet seal, top-right — deep green + gold, no shouting. */
+        certStarburst(ctx, 800, 112, 36, ["SHARE THE", "MAGIC"]);
         /* footer line */
         ctx.fillStyle = "#A8842A"; ctx.font = "italic 11px Georgia, serif";
         ctx.fillText("Keep this somewhere magical — Santa checks the Nice List every Christmas Eve.", W/2, 602);
