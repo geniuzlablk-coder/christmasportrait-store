@@ -1665,7 +1665,14 @@ export default {
     if (request.method === "GET") {
       // Status probe — lets the client degrade gracefully without
       // spending a transform. Never reveals key presence beyond
-      // the boolean the client already needs for its UI.
+      // the boolean the client already needs for its UI. It also
+      // reports the caller's real remaining free transforms, so the
+      // page never has to guess the number before the first
+      // transform. Read-only: countersCheck never records anything.
+      const day = utcDay();
+      const ip = request.headers.get("cf-connecting-ip") || "unknown";
+      const counts = await countersCheck(env, `${ip}|${day}`, day);
+      const usedToday = counts.visitorUsed || 0;
       return json({
         status: "ok",
         configured: Boolean(env.GEMINI_API_KEY) || Boolean(env.AI),
@@ -1677,6 +1684,7 @@ export default {
         free_per_visitor_per_day: FREE_PER_VISITOR_PER_DAY,
         max_transforms_per_day: MAX_TRANSFORMS_PER_DAY,
         max_workers_ai_transforms_per_day: MAX_WORKERS_AI_TRANSFORMS_PER_DAY,
+        transforms_remaining: Math.max(0, FREE_PER_VISITOR_PER_DAY - usedToday),
         cache: env.RESTYLE_CACHE ? "r2" : "memory",
         counters: env.COUNTERS ? "durable-object" : "memory",
       });

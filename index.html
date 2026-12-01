@@ -501,7 +501,7 @@
             <p class="soft" id="aiBudgetLine" style="margin:0 0 12px;font-size:.92rem">5 free transforms a day. One tap = 1, a full 3-version proof = 3.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
               <button class="btn btn-gold" type="button" id="aiTransformBtn">Transform with AI</button>
-              <b id="aiBudgetCount" style="font-size:.95rem;white-space:nowrap">5 free left today</b>
+              <b id="aiBudgetCount" style="font-size:.95rem;white-space:nowrap">Checking your free transforms…</b>
               <span class="soft" style="font-size:.9rem" id="aiStatus">Your photo is only used to make your portrait. We never share it.</span>
             </div>
             <div id="aiPreviewWrap" style="display:none;margin-top:14px">
@@ -2504,7 +2504,8 @@ var PV_STYLE_SETS = {
     style: null,
     message: "",
     retryable: false,
-    transformsRemaining: null, // null = unknown yet (no call made)
+    error: null, // error code of the last failure (rate_limited, model_rejected, ...) — null when none
+    transformsRemaining: null, // null = unknown yet (the probe has not answered)
     cached: false,
     cacheKey: null,
   };
@@ -2652,7 +2653,7 @@ var PV_STYLE_SETS = {
     var requestId = ++currentRequest;
     var style = (styleId || "").trim().toLowerCase();
     if (STYLE_IDS.indexOf(style) === -1 && !/^[0-6]{2}$/.test(style)) {
-      setState({ state: "error", message: "Pick a style first, then tap Transform with AI.", retryable: false });
+      setState({ state: "error", message: "Pick a style first, then tap Transform with AI.", retryable: false, error: "invalid_style" });
       return Promise.resolve(state);
     }
 
@@ -2703,7 +2704,7 @@ var PV_STYLE_SETS = {
       fetchTimer = setTimeout(function () {
         fetchTimedOut = true;
         if (fetchController) { try { fetchController.abort(); } catch (e) {} }
-        setState({ state: "error", message: "Sorry — that took too long, please try again.", retryable: true });
+        setState({ state: "error", message: "Sorry — that took too long, please try again.", retryable: true, error: "model_timeout" });
       }, TRANSFORM_TIMEOUT_MS);
     }
 
@@ -2731,7 +2732,7 @@ var PV_STYLE_SETS = {
                 retryable: false,
               });
             } else {
-              setState({ state: "error", message: (data && data.message) ? data.message : "The AI studio is busy — please try again.", retryable: true });
+              setState({ state: "error", message: (data && data.message) ? data.message : "The AI studio is busy — please try again.", retryable: true, error: (data && data.error) || "model_unavailable" });
             }
             return state;
           });
@@ -2739,7 +2740,7 @@ var PV_STYLE_SETS = {
         return res.json().catch(function () { return null; }).then(function (data) {
           if (fetchTimedOut || requestId !== currentRequest) return state;
           if (!data) {
-            setState({ state: "error", message: "The AI studio did not answer — please try again.", retryable: true });
+            setState({ state: "error", message: "The AI studio did not answer — please try again.", retryable: true, error: "no_response" });
             return state;
           }
           if (!res.ok) {
@@ -2773,7 +2774,10 @@ var PV_STYLE_SETS = {
             if (typeof data.transforms_remaining === "number") {
               setState({ transformsRemaining: data.transforms_remaining });
             }
-            setState({ state: "error", message: msg, retryable: !!data.retryable || res.status === 429 });
+            /* Carry the Worker's error code through the state so the
+               wiring can tell a spent quota (rate_limited / daily_cap)
+               from a model failure — the two need different handling. */
+            setState({ state: "error", message: msg, retryable: !!data.retryable || res.status === 429, error: data.error || "unknown" });
             return state;
           }
           // Success: draw the watermarked low-res preview.
@@ -2797,7 +2801,7 @@ var PV_STYLE_SETS = {
             })
             .catch(function () {
               if (fetchTimedOut || requestId !== currentRequest) return state;
-              setState({ state: "error", message: "The transform finished but the preview could not be shown.", retryable: true });
+              setState({ state: "error", message: "The transform finished but the preview could not be shown.", retryable: true, error: "preview_failed" });
               return state;
             });
         });
@@ -2806,7 +2810,7 @@ var PV_STYLE_SETS = {
         clearTimeout(fetchTimer);
         if (fetchTimedOut || requestId !== currentRequest) return state;
         // Network failure (Worker down / offline) — not a model error.
-        setState({ state: "error", message: "Could not reach the AI studio — check your connection and try again.", retryable: true });
+        setState({ state: "error", message: "Could not reach the AI studio — check your connection and try again.", retryable: true, error: "network" });
         return state;
       });
   }
@@ -3009,7 +3013,7 @@ var PV_STYLE_SETS = {
      surface it as a plain-words error so the button comes back. */
   if (typeof window !== "undefined" && window.addEventListener) {
     window.addEventListener("unhandledrejection", function () {
-      setState({ state: "error", message: "Something went wrong \u2014 please try again.", retryable: true });
+      setState({ state: "error", message: "Something went wrong \u2014 please try again.", retryable: true, error: "unknown" });
     });
   }
 
@@ -3068,13 +3072,20 @@ var PV_STYLE_SETS = {
       /* The finished AI portrait belongs to the old photo/style too —
          drop it from the products, style tiles and certificate. */
       if (typeof pvClearAiResult === "function") pvClearAiResult();
-      setState({ state: "idle", style: null, message: "", retryable: false, cached: false, cacheKey: null });
+      setState({ state: "idle", style: null, message: "", retryable: false, error: null, cached: false, cacheKey: null });
     },
     /** Ask the Worker whether it is configured (GET probe). */
     probe: function () {
       return fetch(ENDPOINT, { method: "GET" })
         .then(function (res) { return res.json(); })
         .then(function (data) {
+          /* The probe also carries the caller's real remaining free
+             transforms (read-only — it costs nothing). Learn it now so
+             the page never shows a guessed number before the first
+             transform; the onState listener repaints the counter. */
+          if (data && typeof data.transforms_remaining === "number") {
+            setState({ transformsRemaining: data.transforms_remaining });
+          }
           if (data && data.configured === false) {
             setState({ state: "not_configured", message: "Your AI portrait is made by our studio team — the seven styles above show what yours will look like.", retryable: false });
           }
@@ -3137,18 +3148,22 @@ var PV_STYLE_SETS = {
         var famInp = document.getElementById("pvFamilyName");
         if(famInp) famInp.addEventListener("input", function(){ pvSyncTransformBtn(); });
         function setStatus(t){ if(statusEl) statusEl.textContent = t; }
-        /* FIX 9 (2026-12-01): persistent free-transform counter beside the
-           button. It reads the same transforms_remaining the client
-           already receives from the server (null = no call made yet, so
-           the full 5 are left) and writes only #aiBudgetCount — setStatus
-           only ever touches #aiStatus, so no status message can overwrite
-           the counter. Called on every state change and once on load. */
+        /* FIX 9 (2026-12-01) + counter-display fix (2026-12-01): persistent
+           free-transform counter beside the button. It reads the same
+           transforms_remaining the client receives from the server — first
+           from the load-time probe, then from every transform answer.
+           While the number is still unknown (null = the probe has not
+           answered yet), it must NOT show a guessed 5 as if it were fact
+           — the old guess is what made one spent-quota tap look like it
+           had eaten all 5. Show an honest "checking" line instead, and
+           writes only #aiBudgetCount — setStatus only ever touches
+           #aiStatus, so no status message can overwrite the counter.
+           Called on every state change and once on load. */
         function pvSyncBudgetCount(){
           var el = document.getElementById("aiBudgetCount");
           if(!el) return;
           var remaining = (typeof CPSRestyle.getTransformsRemaining === "function") ? CPSRestyle.getTransformsRemaining() : null;
-          var n = (typeof remaining === "number") ? remaining : 5;
-          el.textContent = n + " free left today";
+          el.textContent = (typeof remaining === "number") ? remaining + " free left today" : "Checking your free transforms…";
         }
         /* A tile transform that ends without a ready/error state (stopped
            mid-call by a style, photo or mode change) must not leave its
@@ -3232,12 +3247,15 @@ var PV_STYLE_SETS = {
             btn.disabled = false; btn.textContent = "Transform with AI";
             if(rerollBtn) rerollBtn.disabled = false;
             if(pvTileTransformStyle){
-              /* The tile keeps its honest pre-tap state — the original
-                 photo is never shown as if it were the result. The tile
-                 tag says plainly it didn't work, and the status line
-                 says why, with the real reason. */
+              /* Quota spent is NOT a style failure: never mark the tile
+                 "Couldn't make it" for it, and never invite a retry that
+                 cannot work today. The tile keeps its honest pre-tap
+                 state (the graded photo, "Tap to see your photo in this
+                 world"); the status line below carries the plain quota
+                 message. Any other error keeps the honest tile tag. */
               var _tileErrStyle = pvTileTransformStyle;
-              if(typeof pvAiCacheKey === "function") pvTileError[pvAiCacheKey(_tileErrStyle)] = s.message || "Something went wrong — please try again.";
+              var _quotaSpent = (s.error === "rate_limited" || s.error === "daily_cap");
+              if(!_quotaSpent && typeof pvAiCacheKey === "function") pvTileError[pvAiCacheKey(_tileErrStyle)] = s.message || "Something went wrong — please try again.";
               pvClearTileFlight();
             }
             setStatus(s.message || "Something went wrong \u2014 please try again.");
