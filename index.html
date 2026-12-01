@@ -353,6 +353,23 @@
       .pv-design .pv-dbtns{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
       .pv-design .pv-dbtns button{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:.35rem .8rem; font-family:inherit; font-weight:600; font-size:.85rem; cursor:pointer; min-height:38px; }
       .pv-design .pv-dbtns button:hover{ border-color:var(--gold); }
+      /* --- Site-wide image lightbox (2026-12-01): any photo, large --- */
+      .lb-overlay{ position:fixed; inset:0; z-index:9999; background:rgba(7,24,15,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; }
+      .lb-overlay[hidden]{ display:none; }
+      .lb-figure{ margin:0; max-width:min(96vw,1100px); text-align:center; }
+      .lb-img{ max-width:100%; max-height:76vh; width:auto; height:auto; border-radius:12px; box-shadow:0 24px 80px rgba(0,0,0,.5); background:#07180F; }
+      .lb-cap{ color:#FDF6E3; font-size:1rem; margin-top:14px; }
+      .lb-btn{ position:absolute; width:48px; height:48px; border-radius:50%; border:2px solid #D4AF37; background:rgba(7,24,15,.85); color:#D4AF37; font-size:1.7rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+      .lb-close{ top:16px; right:16px; }
+      .lb-prev{ left:12px; top:50%; transform:translateY(-50%); }
+      .lb-next{ right:12px; top:50%; transform:translateY(-50%); }
+      .lb-btn:hover{ background:#D4AF37; color:#07180F; }
+      .lb-zoom{ position:absolute; top:8px; right:8px; width:36px; height:36px; border-radius:50%; border:1.5px solid #D4AF37; background:rgba(253,246,227,.94); color:#07180F; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; z-index:3; }
+      .lb-zoom svg{ width:18px; height:18px; }
+      .style-art{ position:relative; }
+      .pv-zoom{ flex:none; width:42px; height:42px; border-radius:50%; border:1.5px solid var(--line); background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+      .pv-zoom svg{ width:20px; height:20px; stroke:#07180F; stroke-width:2; fill:none; }
+      @media (max-width:640px){ .lb-img{ max-height:72vh; } .lb-prev{ left:4px; } .lb-next{ right:4px; } .lb-btn{ width:44px; height:44px; } }
     </style>
   </head>
   <body>
@@ -370,6 +387,7 @@
           <a href="#preview-studio">Your photo</a>
           <a href="#cards">Cards</a>
           <a href="#packs">Packs</a>
+          <a href="#shop">Gifts</a>
           <a href="#puzzles">Puzzles</a>
           <a href="#certificate-studio">Certificate</a>
           <a href="#faq">Questions</a>
@@ -445,7 +463,7 @@
       <div class="wrap">
         <p class="kicker">Step 1 of 3 — Add your photo</p>
         <h2>Your photo, on every gift</h2>
-        <p class="soft" style="max-width:46rem">Add your photo below. Pick a style. See it on a mug, canvas, tee, stocking, ornament and card — right here, before you pay anything. A clear, well-lit photo works best — faces facing the camera.</p>
+        <p class="soft" style="max-width:46rem">Add your photo below. Pick a style. See it on a mug, canvas, tee, the Heirloom Stocking, ornament and card — right here, before you pay anything. A clear, well-lit photo works best — faces facing the camera.</p>
         <p class="soft" style="max-width:46rem">Your photo is private. Your original photo is never stored on our servers — it is only sent to make your portrait. It is never used to train AI, and your name is never sent to make your portrait. Your finished portrait is kept for up to 30 days so you can order it again. We never share or sell your photo.</p>
 
         <div class="card pv-controls" style="margin-top:20px">
@@ -724,16 +742,18 @@
     <!-- ============ 4c · SANTA CERTIFICATE PERSONALIZER ============ -->
     <section id="certificate-studio" style="padding-top:0">
       <div class="wrap">
+        <p class="kicker">The gift they'll remember</p>
         <h2>Santa Certificate — made for your child</h2>
-        <p class="soft" style="max-width:46rem">Type their name, add their photo, and see their certificate come alive.</p>
+        <p class="soft" style="max-width:46rem">Their name in gold, their photo in the snow globe, a message from Santa — made for your child, in front of your eyes. The preview below is an example; yours is made from your child's name and photo.</p>
         <figure style="margin:20px 0 0">
-          <img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/b9077d44-d55a-433d-90a6-1ef79d51a68a" alt="A child holding her personalised Nice List certificate from Santa, smiling by the fireplace" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 34px rgba(7,24,15,.28)" loading="lazy" />
+          <img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/b9077d44-d55a-433d-90a6-1ef79d51a68a" alt="A child holding her personalised Nice List certificate from Santa, smiling by the fireplace" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 34px rgba(7,24,15,.28);cursor:zoom-in" loading="lazy" data-lb-single data-lb-cap="A child holding their own Nice List certificate." />
           <figcaption class="soft" style="margin-top:10px">Your child holding their own Nice List certificate.</figcaption>
         </figure>
         <div class="card" style="margin-top:20px">
-          <div class="grid grid-2" style="gap:20px;align-items:start">
+          <div class="grid grid-2" style="gap:24px;align-items:start;grid-template-columns:1fr 1.5fr">
             <div>
-              <div class="field"><label for="certKidName">Your child's name</label><input type="text" id="certKidName" value="Emma" maxlength="24" placeholder="e.g. Emma" /></div>
+              <div class="field"><label for="certKidName">Your child's name</label><input type="text" id="certKidName" maxlength="24" placeholder="e.g. Emma" /></div>
+              <div class="field" style="margin-top:12px"><label for="certMsg">A message from Santa (optional)</label><input type="text" id="certMsg" maxlength="120" placeholder="e.g. I saw you sharing your toys — keep shining!" /></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
                 <button class="btn btn-gold" type="button" id="certUploadBtn">Upload their photo</button>
                 <button class="btn btn-ghost" type="button" id="certUseStudioBtn">Use my Studio photo</button>
@@ -750,12 +770,16 @@
               <p style="margin-top:14px"><b>Printed gifts: order by Dec 10</b> <span class="soft">for Christmas delivery. Digital portraits arrive in 24 hours.</span></p>
             </div>
             <div>
-              <canvas id="certCanvas" width="880" height="620" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 34px rgba(7,24,15,.28)" role="img" aria-label="Personalized Nice List certificate preview"></canvas>
-              <p class="soft" style="font-size:.9rem;margin-top:10px">This is your preview — watermarked and low-resolution so it can't be printed from the screen. The version you buy is crisp, watermark-free, and delivered by email within 24 hours — once it arrives, the download is instant.</p>
+              <canvas id="certCanvas" width="880" height="620" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 34px rgba(7,24,15,.28);cursor:zoom-in" role="img" aria-label="Personalized Nice List certificate preview — tap to see it large"></canvas>
+              <p class="soft" style="font-size:.9rem;margin-top:10px">This is your preview — watermarked and low-resolution so it can't be printed from the screen. Tap it to see it large. The version you buy is crisp, watermark-free, and delivered by email within 24 hours — once it arrives, the download is instant.</p>
             </div>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <div style="margin-top:20px;padding:16px 18px;border:2px solid #D4AF37;border-radius:14px;background:#FDF6E3">
+            <h3 style="margin:0 0 6px">Take it home — the Santa Kit, $12</h3>
+            <p class="soft" style="margin:0 0 12px">The print-ready PDF — crisp, watermark-free, print as many times as you like — plus a personal letter from Santa, written for your child. Delivered by email within 24 hours.</p>
             <button class="btn btn-gold" type="button" data-add="santakit">Add Santa Kit — $12</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
             <button class="btn btn-red" type="button" data-add="nicelist">Add My Nice List Portrait — Canvas $49</button>
             <button class="btn btn-green" type="button" data-add="nicelistportrait">Add Digital Portrait — $39</button>
           </div>
@@ -798,7 +822,7 @@
             <details class="faq" id="faq-speed"><summary>How fast will I get my portraits?</summary><p>Digital portraits arrive by email within 24 hours. Printed gifts are made to order — order by Dec 10 for Christmas delivery.</p></details>
             <details class="faq" id="faq-photo"><summary>What kind of photo works best?</summary><p>A clear, well-lit photo with faces visible. Phone photos are perfect. Up to 4 people fit the Family Pack; pets can join too.</p></details>
             <details class="faq" id="faq-guarantee"><summary>What if I don't love my portrait?</summary><p>Tell us within 14 days and we re-make your portraits in a different style free, or refund you in full. No forms, no fuss.</p></details>
-            <details class="faq hidden-for-now"><summary>Can I print the portraits myself?</summary><p>Yes — files are print-ready at 300 DPI, sized for Christmas cards, canvas, and framed prints. Or skip the printer run and add the mug, canvas, or stocking from the gift shop and we handle production.</p></details>
+            <details class="faq hidden-for-now"><summary>Can I print the portraits myself?</summary><p>Yes — files are print-ready at 300 DPI, sized for Christmas cards, canvas, and framed prints. Or skip the printer run and add the mug, canvas, or Heirloom Stocking from the gift shop and we handle production.</p></details>
             <details class="faq" id="faq-cutoff"><summary>What is the Dec 10 cutoff?</summary><p>Dec 10, 2026 is the last day for printed gifts with Christmas delivery. Digital portraits are ready in 24 hours, right up to Dec 25.</p></details>
             <!-- CONTACT EMAIL SLOT (Fix 7, 2026-12-01): "How do I contact you?" FAQ entry — commented out until the owner confirms a monitored address. Do NOT invent one. Once confirmed, uncomment the entry below and replace [monitored address] with the real address in the answer.
             <details class="faq" id="faq-contact"><summary>How do I contact you?</summary><p>Questions? Email [monitored address] — we reply within one day.</p></details> -->
@@ -1158,7 +1182,7 @@
         everything:{name:"Everything Bundle — Portrait + Canvas + 25 Christmas Cards", price:149},
         mug:{name:"Christmas Portrait Mug 11oz", price:29},
         canvas:{name:"Christmas Portrait Canvas", price:49},
-        stocking:{name:"Christmas Portrait Stocking", price:34.99},
+        stocking:{name:"The Heirloom Stocking", price:34.99},
         ornament:{name:"Personalized Ornament", price:29},
         hoodie:{name:"Christmas Portrait Hoodie (S–XL)", price:54},
         hoodie2xl:{name:"Christmas Portrait Hoodie (2XL)", price:57},
@@ -1171,6 +1195,22 @@
         tote:{name:"Christmas Tote", price:24},
         santaset:{name:"Santa Letter + Portrait Gift Set", price:49},
         pettee:{name:"Christmas Portrait Tee", price:29},
+        "tee-green":{name:"Christmas Portrait Tee — Forest Green", price:29},
+        "tee-black":{name:"Christmas Portrait Tee — Black", price:29},
+        "tee-heather":{name:"Christmas Portrait Tee — Dark Heather", price:29},
+        crewneck:{name:"Christmas Portrait Crewneck (S–XL)", price:49},
+        crewneck2xl:{name:"Christmas Portrait Crewneck (2XL)", price:52},
+        "crewneck-green":{name:"Christmas Portrait Crewneck — Forest Green (S–XL)", price:49},
+        "crewneck-black":{name:"Christmas Portrait Crewneck — Black (S–XL)", price:49},
+        "crewneck-heather":{name:"Christmas Portrait Crewneck — Dark Heather (S–XL)", price:49},
+        "crewneck2xl-green":{name:"Christmas Portrait Crewneck — Forest Green (2XL)", price:52},
+        "crewneck2xl-black":{name:"Christmas Portrait Crewneck — Black (2XL)", price:52},
+        "crewneck2xl-heather":{name:"Christmas Portrait Crewneck — Dark Heather (2XL)", price:52},
+        blanket:{name:"Christmas Portrait Blanket — 30×40", price:59},
+        "blanket-5060":{name:"Christmas Portrait Blanket — 50×60", price:69},
+        "blanket-6080":{name:"Christmas Portrait Blanket — 60×80", price:79},
+        pillow:{name:"Christmas Portrait Pillow — 18×18", price:55},
+        tumbler:{name:"Christmas Portrait Tumbler 20oz", price:45},
         phonecase:{name:"Christmas Phone Case", price:24},
         /* Christmas Puzzles (2026-12-01): 8 products, 22 cart variants — scene + family tin in 252/500/1000 pieces, kids in 30 */
         "puzzle-santa-252":{name:"Christmas Puzzle — Classic Santa Snow, 252 pieces", price:49},
@@ -1219,13 +1259,27 @@
       var MUG = "https://images-api.printify.com/mockup/6b0556ba5f5331bf320cc01a/33719/6400/christmas-portrait-mug-11oz-personalized-family-portrait.jpg?camera_label=";
       var HOOD = "https://images-api.printify.com/mockup/6b0556def1ebf06a4d09b745/";
       var STOCK = "https://images-api.printify.com/mockup/6b0556ed3deddaecb50e23ac/45150/";
+      /* --- Per-colour mockups (2026-12-01): the real Printify photo for
+         each colour, so picking a colour swaps the photo to the product
+         that would actually ship. Never a tint, never a guess. --- */
+      var TEE_GREEN = "https://images-api.printify.com/mockup/6b06e42056c5e5c70703f859/12142/102005/christmas-portrait-tee-personalized-family-portrait.jpg?camera_label=front-2";
+      var TEE_BLACK = "https://images-api.printify.com/mockup/6b06e42056c5e5c70703f859/12124/102005/christmas-portrait-tee-personalized-family-portrait.jpg?camera_label=front-2";
+      var TEE_HEATHER = "https://images-api.printify.com/mockup/6b06e42056c5e5c70703f859/11902/102005/christmas-portrait-tee-personalized-family-portrait.jpg?camera_label=front-2";
+      var CREW_GREEN = "https://images-api.printify.com/mockup/6b0ef70bfb460b59d9021372/25462/98502/christmas-portrait-crewneck-sweatshirt-personalized-family-portrait.jpg?camera_label=front";
+      var CREW_BLACK = "https://images-api.printify.com/mockup/6b0ef70bfb460b59d9021372/25459/98502/christmas-portrait-crewneck-sweatshirt-personalized-family-portrait.jpg?camera_label=front";
+      var CREW_HEATHER = "https://images-api.printify.com/mockup/6b0ef70bfb460b59d9021372/25443/98502/christmas-portrait-crewneck-sweatshirt-personalized-family-portrait.jpg?camera_label=front";
+      var BLANKET_3040 = "https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68322/8862/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front";
+      var BLANKET_5060 = "https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68323/9076/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front";
+      var BLANKET_6080 = "https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68324/9077/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front";
+      var PILLOW_IMG = "https://images-api.printify.com/mockup/6b0ef708fb460b59d902136b/79312/41242/christmas-portrait-pillow-personalized-family-portrait.jpg?camera_label=front";
+      var TUMBLER_IMG = "https://images-api.printify.com/mockup/6b0ef709fb460b59d902136f/44519/849/christmas-portrait-tumbler-20oz-personalized-family-portrait.jpg?camera_label=front";
       var SHOP = [
         {id:"mug", name:"Christmas Portrait Mug 11oz", price:29, fit:"contain", best:"Mom, coworkers, Secret Santa", cutoff:"Dec 10", cats:["her","him","home"], note:"Your portrait wrapped around a glossy 11oz mug. Four views — front, left, right and in-hand context.",
           gallery:[{src:MUG+"front", label:"Front"},{src:MUG+"left", label:"Left"},{src:MUG+"right", label:"Right"},{src:MUG+"context", label:"In hand"}],
           alt:"White 11oz mug printed with a family Christmas portrait in a gold frame design"},
         {id:"canvas", name:"Christmas Portrait Canvas", price:49, fit:"cover", best:"Mom, grandparents, the family wall", cutoff:"Dec 10", cats:["her","home"], note:"Gallery-wrapped canvas, wall-ready out of the box. The gift that becomes the room.",
           img:IMG+"eea881b6-90fd-4485-aeef-f507eba96989", alt:"A Christmas portrait printed on a gallery canvas hanging above a sofa"},
-        {id:"stocking", name:"Christmas Portrait Stocking", price:34.99, fit:"contain", best:"New babies, newlyweds, the fireplace", cutoff:"Dec 10", cats:["kids","home"], note:"A soft white plush stocking with your portrait in a gold oval frame on the front — front print only, plush cuff and hanging loop.",
+        {id:"stocking", name:"The Heirloom Stocking", price:34.99, fit:"contain", best:"Baby's first Christmas, newlyweds, the fireplace", cutoff:"Dec 10", cats:["kids","home"], note:"Your portrait on a soft plush stocking, hung by the fire year after year. One for each person, same portrait, hung together — the stocking that comes back out of the box every December. Front print only, plush cuff and hanging loop.",
           gallery:[{src:STOCK+"1530/christmas-portrait-stocking-personalized-family-portrait.jpg?camera_label=front", label:"Front"},{src:STOCK+"3346/christmas-portrait-stocking-personalized-family-portrait.jpg?camera_label=hanging", label:"Hanging"}],
           alt:"Soft white plush Christmas stocking printed with a family portrait in a gold oval frame"},
         {id:"ornament", name:"Personalized Ornament", price:29, fit:"cover", best:"First Christmas, teachers, tree gifts", cutoff:"Dec 10", cats:["kids","home"], note:"Your portrait on a keepsake ornament — the one that goes on the tree every year from now on.",
@@ -1237,10 +1291,21 @@
           img:IMG+"328e0b89-7923-4020-b227-c63aae640402", alt:"A Christmas tote bag printed with a family portrait"},
         {id:"santaset", name:"Santa Letter + Portrait Gift Set", price:49, fit:"cover", best:"Kids 4–9 — the Christmas-morning moment", cutoff:"Dec 10", cats:["kids"], note:"A portrait of them in Snow Globe style plus a personal letter from Santa. The Christmas-morning moment, handled.",
           img:IMG+"25bc2b2d-9646-409a-bc6d-e4cb1c0e63a4", alt:"Santa letter and portrait gift set with a certificate and festive packaging"},
-        {id:"pettee", name:"Christmas Portrait Tee", price:29, fit:"cover", best:"Your photo on a tee — family, kids, or the pet who runs the house", cutoff:"Dec 10", cats:["her","him","kids","pets"], note:"Your photo — pet, family, whoever runs the house — printed large on the chest of a deep-green tee.",
-          img:IMG+"512bd95c-5e81-4995-b165-ad7326715faa", alt:"A folded deep-green tee with a family Christmas portrait printed on the chest"},
+        {id:"pettee", name:"Christmas Portrait Tee", price:29, fit:"cover", best:"Your photo on a tee — family, kids, or the pet who runs the house", cutoff:"Dec 10", cats:["her","him","kids","pets"], note:"Your photo — pet, family, whoever runs the house — printed large on the chest. Three colours, one price.",
+          gallery:[{src:TEE_GREEN, label:"Forest Green"},{src:TEE_BLACK, label:"Black"},{src:TEE_HEATHER, label:"Dark Heather"}],
+          img:TEE_GREEN, alt:"A tee with a family Christmas portrait printed on the chest"},
         {id:"phonecase", name:"Christmas Phone Case", price:24, fit:"cover", best:"Teens, stocking stuffers, last-minute gifts", cutoff:"Dec 10", cats:["her","him","kids"], note:"Your portrait on a protective phone case — a stocking stuffer they'll actually use every day.",
           img:IMG+"3bd2e3a2-3ba8-46ce-88ab-f9e8bdd98480", alt:"A phone case printed with a family Christmas portrait"},
+        {id:"blanket", name:"Christmas Portrait Blanket", price:59, fit:"cover", best:"The whole family, the sofa, the coldest nights", cutoff:"Dec 10", cats:["her","him","home"], note:"Your portrait on a soft velveteen plush blanket — the whole family on the sofa, in a gold frame. Three sizes, made to order.", blanketSizes:true,
+          gallery:[{src:BLANKET_3040, label:"30×40 — $59"},{src:BLANKET_5060, label:"50×60 — $69"},{src:BLANKET_6080, label:"60×80 — $79"}],
+          alt:"A soft velveteen plush blanket with a family Christmas portrait in a gold frame"},
+        {id:"pillow", name:"Christmas Portrait Pillow", price:55, fit:"cover", best:"The sofa, the reading chair, the bed", cutoff:"Dec 10", cats:["her","him","home"], note:"Your portrait on a soft square pillow — the sofa companion to the canvas and blanket. 18×18, made to order.",
+          img:PILLOW_IMG, alt:"A soft square pillow with a family Christmas portrait in a gold frame"},
+        {id:"tumbler", name:"Christmas Portrait Tumbler 20oz", price:45, fit:"cover", best:"Every day — the desk, the car, the school run", cutoff:"Dec 10", cats:["her","him"], note:"Your portrait wrapped around a 20oz insulated tumbler — the gift they use every day, not just at Christmas. Made to order.",
+          img:TUMBLER_IMG, alt:"A 20oz insulated tumbler with a family Christmas portrait wrapped around it"},
+        {id:"crewneck", name:"Christmas Portrait Crewneck", price:49, fit:"contain", best:"Partner, teens, cold December nights", cutoff:"Dec 10", cats:["her","him"], note:"Your portrait as a designed gold-frame chest print on a cosy crewneck — no hood, same three colours. $49 for S–XL, $52 for 2XL.", sizes:true, sizeBase:49, size2xl:52,
+          gallery:[{src:CREW_GREEN, label:"Forest Green"},{src:CREW_BLACK, label:"Black"},{src:CREW_HEATHER, label:"Dark Heather"}],
+          alt:"Crewneck sweatshirt with a family Christmas portrait in a gold circular frame printed on the chest"},
         /* Christmas Puzzles (2026-12-01): 6 scene puzzles + family tin + kids. printify draft ids are data only, never shown. */
         {id:"puzzle-santa", name:"Christmas Puzzle — Classic Santa Snow", price:49, fit:"cover", best:"Family puzzle nights, grandparents, under the tree", cutoff:"Dec 10", cats:["home","kids"], note:"Classic Santa Snow as a premium jigsaw in a gift-ready tin. Pick your piece count — 252, 500 or 1000 pieces.", pieces:true, printify:"6b0ee313246c5a232e010c71",
           img:IMG+"f3aff018-a428-421a-948f-cc182931d4ec", alt:"Classic Santa Snow Christmas scene jigsaw puzzle"},
@@ -1263,6 +1328,11 @@
 
       /* ---------- Shop render + filters + galleries ---------- */
       var shopGrid = document.getElementById("shopGrid");
+      /* Dedicated product pages (Step 7, 2026-12-01): one page per product
+         type, same brand, real prices, Dec 10 cutoff. Linked from the shop
+         cards and the Studio tiles below as "See details". The portrait packs
+         have no dedicated page — they are the Studio's main product. */
+      var SHOP_PAGE = { mug:"mug.html", canvas:"canvas.html", stocking:"stocking.html", ornament:"ornament.html", hoodie:"hoodie.html", tote:"tote.html", santaset:"certificate.html", pettee:"tee.html", phonecase:"phone-case.html", blanket:"blanket.html", pillow:"pillow.html", tumbler:"tumbler.html", crewneck:"crewneck.html", "puzzle-santa":"puzzle.html", "puzzle-market":"puzzle.html", "puzzle-aurora":"puzzle.html", "puzzle-royal":"puzzle.html", "puzzle-colombo":"puzzle.html", "puzzle-cabin":"puzzle.html", "puzzle-family":"puzzle.html", "puzzle-kids":"puzzle.html", nicelist:"certificate.html", nicelistportrait:"certificate.html" };
       function renderShop(filter){
         shopGrid.innerHTML = "";
         SHOP.forEach(function(p){
@@ -1286,20 +1356,26 @@
             }).join("") + '<span class="thumb-label">' + p.gallery[0].label + '</span></div>';
           }
           if(p.sizes){
-            html += '<div class="size-row"><label for="size-' + p.id + '">Size</label><select id="size-' + p.id + '" data-size><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select><span class="soft" style="font-size:.88rem">2XL is $57</span></div>';
+            var _sb = p.sizeBase || 54, _s2 = p.size2xl || 57;
+            html += '<div class="size-row"><label for="size-' + p.id + '">Size</label><select id="size-' + p.id + '" data-size data-base="' + _sb + '" data-2xl="' + _s2 + '"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select><span class="soft" style="font-size:.88rem">2XL is $' + _s2 + '</span></div>';
+          }
+          if(p.blanketSizes){
+            html += '<div class="size-row"><label for="size-' + p.id + '">Size</label><select id="size-' + p.id + '" data-blanket-size><option value="3040">30×40 — $59</option><option value="5060">50×60 — $69</option><option value="6080">60×80 — $79</option></select></div>';
           }
           if(p.pieces){
             html += '<div class="size-row"><label for="pieces-' + p.id + '">Pieces</label><select id="pieces-' + p.id + '" data-pieces><option value="252">252 pieces — $49</option><option value="500">500 pieces — $59</option><option value="1000">1000 pieces — $69</option></select></div>';
           }
           html += '<p class="meta-line"><b>Best for:</b>&nbsp;' + p.best + '<br /><b>Order by:</b>&nbsp;' + p.cutoff + ' for Christmas delivery</p>' +
-            '<button class="btn btn-green" type="button" data-add="' + p.id + '">Add to Cart — ' + money(p.price) + '</button></div>';
+            '<button class="btn btn-green" type="button" data-add="' + p.id + '">Add to Cart — ' + money(p.price) + '</button>' + (SHOP_PAGE[p.id] ? '<p style="margin:10px 0 0"><a href="' + SHOP_PAGE[p.id] + '">See details →</a></p>' : '') + '</div>';
           el.innerHTML = html;
           shopGrid.appendChild(el);
         });
         paintShopTee();
       }
       /* --- Gift Shop tee card: hero portrait composited as the large chest print --- */
-      var SHOP_TEE_BASE = IMG + "512bd95c-5e81-4995-b165-ad7326715faa";
+      var SHOP_TEE_BASE = TEE_GREEN; /* the real front mockup, not the folded photo — the colour thumbs swap this base */
+      var SHOP_TEE_BASES = { "Forest Green":TEE_GREEN, "Black":TEE_BLACK, "Dark Heather":TEE_HEATHER };
+      var shopTeeColour = "Forest Green";
       var SHOP_TEE_SAMPLE = IMG + "5fd0e0d7-ce55-4b33-8075-281de34602b5"; /* hero "After" portrait */
       function paintShopTee(){
         var cv = document.querySelector("[data-shop-tee]");
@@ -1321,33 +1397,38 @@
           var bw = base.naturalWidth, bh = base.naturalHeight, s = Math.max(W / bw, H / bh);
           var dw = bw * s, dh = bh * s, dx = (W - dw) / 2, dy = (H - dh) / 2;
           ctx.drawImage(base, dx, dy, dw, dh);
-          /* print window, same fractions as the Studio tile (16,46,44,38),
-             mapped through the cover crop so the print stays on the chest */
-          var win = {x:16, y:46, w:44, h:38, shape:"rect", frame:"rect", shading:"folds"};
+          /* print window, same fractions as the Studio tile (39,31,22,21 —
+             the gold ring on the real front mockup), mapped through the
+             cover crop so the print stays on the chest */
+          var win = {x:39, y:31, w:22, h:21, shape:"circle", frame:"ring", shading:"folds"};
           var wx = dx + win.x / 100 * dw, wy = dy + win.y / 100 * dh;
           var ww = win.w / 100 * dw, wh = win.h / 100 * dh;
           var tmp = document.createElement("canvas");
           tmp.width = Math.max(2, Math.round(ww)); tmp.height = Math.max(2, Math.round(wh));
           var t = tmp.getContext("2d");
+          t.save();
+          t.beginPath(); t.arc(tmp.width/2, tmp.height/2, Math.min(tmp.width, tmp.height)/2, 0, Math.PI * 2); t.clip();
           coverInto(t, sample, 0, 0, tmp.width, tmp.height);
+          t.restore();
           pvApplyShading(t, win, tmp.width, tmp.height);
           t.strokeStyle = "#D4AF37";
           t.lineWidth = Math.max(2, tmp.width * 0.014);
-          t.strokeRect(t.lineWidth, t.lineWidth, tmp.width - t.lineWidth * 2, tmp.height - t.lineWidth * 2);
-          var o = Math.max(6, tmp.width * 0.035);
-          t.strokeRect(o, o, tmp.width - o * 2, tmp.height - o * 2);
+          t.beginPath(); t.arc(tmp.width/2, tmp.height/2, tmp.width/2 - t.lineWidth, 0, Math.PI * 2); t.stroke();
+          t.strokeStyle = "#E8CD6E";
+          t.lineWidth = Math.max(1, tmp.width * 0.006);
+          t.beginPath(); t.arc(tmp.width/2, tmp.height/2, tmp.width/2 - tmp.width * 0.035, 0, Math.PI * 2); t.stroke();
           ctx.drawImage(tmp, wx, wy, ww, wh);
         }
         function done(){ if(++n === 2) draw(); }
         function fail(){
           if(failed) return; failed = true;
           var img = document.createElement("img");
-          img.className = "fit-cover"; img.src = SHOP_TEE_BASE;
-          img.alt = "A folded deep-green tee";
+          img.className = "fit-cover"; img.src = SHOP_TEE_BASES[shopTeeColour] || SHOP_TEE_BASE;
+          img.alt = "A tee with your photo printed on the chest";
           cv.replaceWith(img);
         }
         base.onload = done; sample.onload = done; base.onerror = fail; sample.onerror = fail;
-        base.src = SHOP_TEE_BASE; sample.src = SHOP_TEE_SAMPLE;
+        base.src = SHOP_TEE_BASES[shopTeeColour] || SHOP_TEE_BASE; sample.src = SHOP_TEE_SAMPLE;
       }
       var shopTeeTimer = null;
       window.addEventListener("resize", function(){
@@ -1355,10 +1436,22 @@
         shopTeeTimer = setTimeout(paintShopTee, 200);
       });
       shopGrid.addEventListener("click", function(e){
+        var art = e.target.closest(".product-art img, .product-art canvas");
+        if(art && !e.target.closest("[data-view]")){
+          var acard = art.closest(".product");
+          if(acard && window.CPSLB) CPSLB.openShop(acard);
+          return;
+        }
         var t = e.target.closest("[data-view]");
         if(t){
           var card = t.closest(".product");
-          card.querySelector(".product-art img").src = t.getAttribute("data-view");
+          var _teeCv = card.querySelector("[data-shop-tee]");
+          if(_teeCv){ /* the tee card is a canvas composite, not a photo: repaint it on the new colour base */
+            shopTeeColour = t.getAttribute("aria-label").replace("View: ", "");
+            paintShopTee();
+          } else {
+            card.querySelector(".product-art img").src = t.getAttribute("data-view");
+          }
           card.querySelectorAll(".thumb").forEach(function(x){ x.classList.remove("active"); });
           t.classList.add("active");
           var lbl = card.querySelector(".thumb-label");
@@ -1370,14 +1463,25 @@
         var b = e.target.closest("[data-add]");
         if(b){
           var id = b.getAttribute("data-add");
-          if(id === "hoodie"){
+          if(id === "hoodie" || id === "crewneck"){
             var hcard = b.closest(".product");
             var sel = hcard.querySelector("[data-size]");
             var size = sel ? sel.value : "S";
             var colour = hcard.dataset.colour || "Forest Green";
             var cmap = { "Forest Green":"green", "Black":"black", "Dark Heather":"heather" };
             var ckey = cmap[colour] || "green";
-            addToCart((size === "2XL" ? "hoodie2xl-" : "hoodie-") + ckey);
+            var prefix = (id === "hoodie") ? "hoodie" : "crewneck";
+            addToCart((size === "2XL" ? prefix + "2xl-" : prefix + "-") + ckey);
+          } else if(id === "pettee"){
+            var tcard = b.closest(".product");
+            var tcolour = tcard.dataset.colour || shopTeeColour || "Forest Green";
+            var tcmap = { "Forest Green":"green", "Black":"black", "Dark Heather":"heather" };
+            addToCart("tee-" + (tcmap[tcolour] || "green"));
+          } else if(id === "blanket"){
+            var bcard = b.closest(".product");
+            var bsel = bcard.querySelector("[data-blanket-size]");
+            var bsize = bsel ? bsel.value : "3040";
+            addToCart(bsize === "5060" ? "blanket-5060" : bsize === "6080" ? "blanket-6080" : "blanket");
           } else if(id.indexOf("puzzle-") === 0 && id !== "puzzle-kids"){
             /* Puzzle tiles with a piece-count selector: the cart id is the
                base id plus the chosen piece count (252 / 500 / 1000). */
@@ -1391,6 +1495,17 @@
         }
       });
       shopGrid.addEventListener("change", function(e){
+        var bsel = e.target.closest("[data-blanket-size]");
+        if(bsel){
+          var bcard = bsel.closest(".product");
+          var bprice = bsel.value === "6080" ? 79 : bsel.value === "5060" ? 69 : 59;
+          bcard.querySelector("[data-price]").textContent = money(bprice);
+          bcard.querySelector("[data-add]").textContent = "Add to Cart — " + money(bprice);
+          var bimg = bcard.querySelector(".product-art img");
+          if(bimg) bimg.src = bsel.value === "6080" ? BLANKET_6080 : bsel.value === "5060" ? BLANKET_5060 : BLANKET_3040;
+          bcard.querySelectorAll(".thumb").forEach(function(x){ x.classList.toggle("active", x.getAttribute("data-view") === (bimg ? bimg.src : "")); });
+          return;
+        }
         var psel = e.target.closest("[data-pieces]");
         if(psel){
           var pcard = psel.closest(".product");
@@ -1402,7 +1517,8 @@
         var sel = e.target.closest("[data-size]");
         if(!sel) return;
         var card = sel.closest(".product");
-        var price = sel.value === "2XL" ? 57 : 54;
+        var _base = parseFloat(sel.getAttribute("data-base") || "54"), _2xl = parseFloat(sel.getAttribute("data-2xl") || "57");
+        var price = sel.value === "2XL" ? _2xl : _base;
         card.querySelector("[data-price]").textContent = money(price);
         card.querySelector("[data-add]").textContent = "Add to Cart — " + money(price);
       });
@@ -1935,7 +2051,7 @@ var PV_STYLE_SETS = {
     {
       "name": "Name in Lights",
       "blurb": "Your family name in gold lights, dressed for the evening.",
-      "img": "https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/312954f7-da14-4272-80e7-2ec33dde12ff"
+      "img": "https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/cb3c69ce-b0df-4cdc-9375-6700c0c81f98"
     },
     {
       "name": "Christmas Morning",
@@ -1987,7 +2103,7 @@ var PV_STYLE_SETS = {
       "blurb": "Skates over shoulders, fairy lights, dusk on the ice.",
       "img": "https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/3d547a29-c952-4e16-9a7f-4b5d73a0071a"
     },
-{"blurb":"Aprons, flour on hands, cookies just out of the oven.","img":"https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/d09106d3-36a6-4197-be8d-6ea93e6c2e5e","name":"Christmas Kitchen"}
+{"blurb":"Aprons, flour on hands, cookies just out of the oven.","img":"https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/9971cf4b-b362-49fc-ac8b-991a0c1cec57","name":"Christmas Kitchen"}
   ],
   "pet": [
     {
@@ -4025,13 +4141,17 @@ var PV_STYLE_SETS = {
       var PV_PRODUCTS = [
         {id:"mug", name:"Christmas Portrait Mug 11oz", price:29, fit:"contain", base:MUG + "front", alt:"White 11oz mug printed with a family Christmas portrait", wins:[{x:28,y:22,w:44,h:66,shape:"arc",frame:"none",shading:"cylinder"}]},
         {id:"hoodie", name:"Christmas Portrait Hoodie", price:54, fit:"contain", base:HOOD_GREEN, alt:"Hoodie with a family Christmas portrait in a gold circular frame printed on the chest", wins:[{x:39.5,y:28.5,w:23,h:23,shape:"circle",frame:"ring",shading:"folds"}]},
-        {id:"stocking", name:"Christmas Portrait Stocking", price:34.99, fit:"contain", base:STOCK + "1530/christmas-portrait-stocking-personalized-family-portrait.jpg?camera_label=front", alt:"Soft white plush Christmas stocking printed with a family portrait in a gold oval frame", wins:[{x:26,y:24,w:47,h:28,shape:"ellipse",frame:"oval",shading:"radial"}]},
+        {id:"crewneck", name:"Christmas Portrait Crewneck", price:49, fit:"contain", base:CREW_GREEN, alt:"Crewneck sweatshirt with a family Christmas portrait in a gold circular frame printed on the chest", wins:[{x:38,y:32,w:24,h:25,shape:"circle",frame:"ring",shading:"folds"}]},
+        {id:"stocking", name:"The Heirloom Stocking", price:34.99, fit:"contain", base:STOCK + "1530/christmas-portrait-stocking-personalized-family-portrait.jpg?camera_label=front", alt:"Soft white plush Christmas stocking printed with a family portrait in a gold oval frame", wins:[{x:26,y:24,w:47,h:28,shape:"ellipse",frame:"oval",shading:"radial"}]},
         {id:"canvas", name:"Christmas Portrait Canvas", price:49, fit:"cover", base:IMG + "eea881b6-90fd-4485-aeef-f507eba96989", alt:"A Christmas portrait printed on a gallery canvas hanging above a sofa", wins:[{x:28,y:5,w:47,h:52,shape:"rect",frame:"none",shading:"inner"}]},
         {id:"ornament", name:"Personalized Ornament", price:29, fit:"cover", base:IMG + "aa89a37e-3415-4d9e-a242-5067327454d9", alt:"A personalized Christmas ornament with a family portrait hanging on a tree", wins:[{x:35.2,y:33.8,w:31.7,h:47.5,shape:"circle",frame:"ring",shading:"screen"}]},
-        {id:"pettee", name:"Christmas Portrait Tee", price:29, fit:"cover", base:IMG + "512bd95c-5e81-4995-b165-ad7326715faa", alt:"A folded deep-green tee with your photo printed large on the chest", wins:[{x:16,y:46,w:44,h:38,shape:"rect",frame:"rect",shading:"folds"}]},
+        {id:"pettee", name:"Christmas Portrait Tee", price:29, fit:"cover", base:TEE_GREEN, alt:"A tee with your photo printed large on the chest", wins:[{x:39,y:31,w:22,h:21,shape:"circle",frame:"ring",shading:"folds"}]},
         {id:"tote", name:"Christmas Tote", price:24, fit:"cover", base:IMG + "328e0b89-7923-4020-b227-c63aae640402", alt:"A Christmas tote bag printed with a family portrait", wins:[{x:28,y:38,w:39,h:50,shape:"rect",frame:"rect",shading:"folds"}]},
         {id:"santaset", name:"Santa Letter + Portrait Gift Set", price:49, fit:"cover", base:IMG + "25bc2b2d-9646-409a-bc6d-e4cb1c0e63a4", alt:"Santa letter and portrait gift set with a certificate and festive packaging", wins:[{x:19,y:43,w:29,h:45,shape:"arc",frame:"none",shading:"cylinder"},{x:59,y:33,w:21,h:30,shape:"rect",frame:"rect",shading:"radial"}]},
         {id:"phonecase", name:"Christmas Phone Case", price:24, fit:"cover", base:IMG + "3bd2e3a2-3ba8-46ce-88ab-f9e8bdd98480", alt:"A phone case printed with a family Christmas portrait", wins:[{x:29,y:30,w:34,h:58,shape:"ellipse",frame:"oval",shading:"gloss",rot:-8}]},
+        {id:"blanket", name:"Christmas Portrait Blanket", price:59, fit:"cover", base:BLANKET_5060, alt:"A soft velveteen plush blanket with a family Christmas portrait in a gold frame", wins:[{x:19,y:21,w:63,h:41,shape:"rect",frame:"rect",shading:"none"}]},
+        {id:"pillow", name:"Christmas Portrait Pillow", price:55, fit:"cover", base:PILLOW_IMG, alt:"A soft square pillow with a family Christmas portrait in a gold frame", wins:[{x:25,y:42,w:51,h:24,shape:"rect",frame:"rect",shading:"folds"}]},
+        {id:"tumbler", name:"Christmas Portrait Tumbler 20oz", price:45, fit:"cover", base:TUMBLER_IMG, alt:"A 20oz insulated tumbler with a family Christmas portrait wrapped around it", wins:[{x:34,y:22,w:32,h:53,shape:"arc",frame:"none",shading:"cylinder"}]},
         {id:"nicelist", name:"My Nice List Portrait — Canvas", price:49, fit:"cover", base:IMG + "eea881b6-90fd-4485-aeef-f507eba96989", alt:"A canvas portrait of a child holding their personalized Nice List certificate", custom:"nicelist", wins:[{x:28,y:5,w:47,h:52,shape:"rect",frame:"none",shading:"inner"}]}
       ];
       var PV_LABELS = ["Family","Kids","Pet"];
@@ -4088,7 +4208,7 @@ var PV_STYLE_SETS = {
           if(!s.img) card.setAttribute("data-no-example", "1");
           var img = s.img || PV_STYLE_PLACEHOLDER_IMG;
           var badge = ""; /* NEW badges removed 2026-12-01: 12 of 18 tiles carried one, so it meant nothing. */
-          card.innerHTML = '<div class="style-art"><img src="' + img + '" alt="' + s.name.replace(/"/g, "&quot;") + ' style example \u2014 ' + s.blurb.replace(/"/g, "&quot;") + '" loading="lazy" /></div><div class="style-body"><h3>' + n + ' \u00b7 ' + s.name + badge + '</h3><p>' + s.blurb + '</p><span class="style-example">Upload your photo to see this look</span></div>';
+          card.innerHTML = '<div class="style-art"><img src="' + img + '" alt="' + s.name.replace(/"/g, "&quot;") + ' style example \u2014 ' + s.blurb.replace(/"/g, "&quot;") + '" loading="lazy" /><button class="lb-zoom" type="button" data-lb-zoom aria-label="View ' + s.name.replace(/"/g, "&quot;") + ' larger"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="style-body"><h3>' + n + ' \u00b7 ' + s.name + badge + '</h3><p>' + s.blurb + '</p><span class="style-example">Upload your photo to see this look</span></div>';
           /* Tap the tile, make the real portrait (2026-11-25): one AI call
              for this style — see pvTapStyleTile in the AI wiring below.
              Keyboard users get the same tap with Enter or Space. */
@@ -4096,6 +4216,11 @@ var PV_STYLE_SETS = {
           card.setAttribute("role", "button");
           card.setAttribute("aria-label", "See your photo in " + s.name);
           card.addEventListener("click", function(){ if(typeof window.pvTapStyleTile === "function") window.pvTapStyleTile(s.name); });
+          /* The magnifier opens the lightbox — and must NOT trigger the
+             tile tap (which makes the portrait). stopPropagation keeps
+             the transform from firing when the visitor only wants a look. */
+          var zb = card.querySelector("[data-lb-zoom]");
+          if(zb) zb.addEventListener("click", function(ev){ ev.stopPropagation(); if(window.CPSLB) CPSLB.openStyles(card); });
           card.addEventListener("keydown", function(ev){
             if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); if(typeof window.pvTapStyleTile === "function") window.pvTapStyleTile(s.name); }
           });
@@ -4612,7 +4737,8 @@ var PV_STYLE_SETS = {
       });
       function pvRenderFeatured(){
         var p = pvProd(pvFeatured);
-        if(pvFeatImg.getAttribute("src") !== p.base) pvFeatImg.src = p.base;
+        var _fb = pvFeaturedBase(p);
+        if(pvFeatImg.getAttribute("src") !== _fb) pvFeatImg.src = _fb;
         pvFeatImg.alt = p.alt;
         pvFeatImg.className = "pv-base fit-" + p.fit;
         document.getElementById("pvFeatEmpty").style.display = pvPhotos.length ? "none" : "";
@@ -5783,6 +5909,36 @@ var PV_STYLE_SETS = {
         var colour = colSel ? colSel.value : "Forest Green";
         return colour === "Black" ? HOOD_BLACK : (colour === "Dark Heather" ? HOOD_HEATHER : HOOD_GREEN);
       }
+      function pvTeeBase(){
+        var colSel = document.getElementById("pvTeeColour");
+        var colour = colSel ? colSel.value : "Forest Green";
+        return colour === "Black" ? TEE_BLACK : (colour === "Dark Heather" ? TEE_HEATHER : TEE_GREEN);
+      }
+      function pvCrewneckBase(){
+        var colSel = document.getElementById("pvCrewColour");
+        var colour = colSel ? colSel.value : "Forest Green";
+        return colour === "Black" ? CREW_BLACK : (colour === "Dark Heather" ? CREW_HEATHER : CREW_GREEN);
+      }
+      /* Colour-aware base for the featured stage: the big preview follows
+         the colour the visitor picked, exactly like the tile does. */
+      function pvFeaturedBase(p){
+        if(!p) return "";
+        if(p.id === "hoodie") return pvHoodieBase();
+        if(p.id === "pettee") return pvTeeBase();
+        if(p.id === "crewneck") return pvCrewneckBase();
+        return p.base;
+      }
+      function pvTeeId(){
+        var colSel = document.getElementById("pvTeeColour");
+        var colour = colSel ? colSel.value : "Forest Green";
+        return "tee-" + (colour === "Black" ? "black" : (colour === "Dark Heather" ? "heather" : "green"));
+      }
+      function pvCrewneckId(){
+        var sizeSel = document.getElementById("pvCrewSize"), colSel = document.getElementById("pvCrewColour");
+        var size = sizeSel ? sizeSel.value : "S", colour = colSel ? colSel.value : "Forest Green";
+        var cmap = { "Forest Green":"green", "Black":"black", "Dark Heather":"heather" };
+        return (size === "2XL" ? "crewneck2xl-" : "crewneck-") + (cmap[colour] || "green");
+      }
       function pvFavCount(){ return Object.keys(pvFavs).filter(function(k){ return pvFavs[k]; }).length; }
       function pvPaintFavs(){
         document.getElementById("pvFavCount").textContent = "Favourites: " + pvFavCount() + "/3";
@@ -5802,17 +5958,31 @@ var PV_STYLE_SETS = {
           extra = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label style="font-weight:600;font-size:.9rem">Size <select id="pvHoodSize"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select></label>' +
             '<label style="font-weight:600;font-size:.9rem">Colour <select id="pvHoodColour"><option>Forest Green</option><option>Black</option><option>Dark Heather</option></select></label><span class="soft" style="font-size:.85rem">2XL is $57</span></div>';
         }
+        if(p.id === "pettee"){
+          extra = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label style="font-weight:600;font-size:.9rem">Colour <select id="pvTeeColour"><option>Forest Green</option><option>Black</option><option>Dark Heather</option></select></label></div>';
+        }
+        if(p.id === "crewneck"){
+          extra = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label style="font-weight:600;font-size:.9rem">Size <select id="pvCrewSize"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select></label>' +
+            '<label style="font-weight:600;font-size:.9rem">Colour <select id="pvCrewColour"><option>Forest Green</option><option>Black</option><option>Dark Heather</option></select></label><span class="soft" style="font-size:.85rem">2XL is $52</span></div>';
+        }
         tile.innerHTML = '<div class="pv-stage"><img class="pv-base fit-' + p.fit + '" src="' + p.base + '" alt="' + p.alt + '" loading="lazy" /><div class="pv-wins"></div><span class="pv-badge">Print Preview</span><div class="pv-empty">Upload a photo to see it here</div></div>' +
           '<div class="pv-tile-body"><div class="pv-tile-head"><h3>' + p.name + '</h3>' +
+          '<button class="pv-zoom" type="button" data-lb-zoom aria-label="View ' + p.name + ' larger"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
           '<button class="pv-heart" type="button" data-pv-fav="' + p.id + '" aria-label="Favourite ' + p.name + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button></div>' +
           '<div><span class="serif" style="font-size:1.45rem;font-weight:800" data-pv-price>' + money(p.price) + '</span></div>' + extra +
-          '<button class="btn btn-green" type="button" data-pv-add="' + p.id + '">Add to Cart — ' + money(p.price) + '</button></div>';
+          '<button class="btn btn-green" type="button" data-pv-add="' + p.id + '">Add to Cart — ' + money(p.price) + '</button>' + (SHOP_PAGE[p.id] ? '<p style="margin:8px 0 0"><a href="' + SHOP_PAGE[p.id] + '">See details →</a></p>' : '') + '</div>';
         pvGallery.appendChild(tile);
         var img = tile.querySelector(".pv-base"), winsBox = tile.querySelector(".pv-wins");
         pvTileState[p.id] = { img:img, winsBox:winsBox, empty:tile.querySelector(".pv-empty"), prod:p };
         img.addEventListener("load", function(){ pvRenderAll(); });
       });
       pvGallery.addEventListener("click", function(e){
+        var zb = e.target.closest("[data-lb-zoom]");
+        if(zb){
+          var ztile = zb.closest(".pv-tile");
+          if(ztile && window.CPSLB) CPSLB.openPv(ztile);
+          return;
+        }
         var flip = e.target.closest("[data-pv-orn-flip]");
         if(flip){
           pvOrnBack = !pvOrnBack;
@@ -5833,7 +6003,7 @@ var PV_STYLE_SETS = {
         var add = e.target.closest("[data-pv-add]");
         if(add){
           var id = add.getAttribute("data-pv-add");
-          addToCart(id === "hoodie" ? pvHoodieId() : id);
+          addToCart(id === "hoodie" ? pvHoodieId() : id === "pettee" ? pvTeeId() : id === "crewneck" ? pvCrewneckId() : id);
         }
       });
       pvGallery.addEventListener("change", function(e){
@@ -5846,12 +6016,26 @@ var PV_STYLE_SETS = {
           tile.querySelector("[data-pv-add]").textContent = "Add to Cart — " + money(price);
           pvRenderAll();
         }
+        if(e.target.id === "pvTeeColour"){
+          var tst = pvTileState.pettee;
+          if(tst) tst.img.src = pvTeeBase();
+          pvRenderAll();
+        }
+        if(e.target.id === "pvCrewSize" || e.target.id === "pvCrewColour"){
+          var cst = pvTileState.crewneck;
+          if(e.target.id === "pvCrewColour" && cst) cst.img.src = pvCrewneckBase();
+          var cprice = (document.getElementById("pvCrewSize").value === "2XL") ? 52 : 49;
+          var ctile = e.target.closest(".pv-tile");
+          ctile.querySelector("[data-pv-price]").textContent = money(cprice);
+          ctile.querySelector("[data-pv-add]").textContent = "Add to Cart — " + money(cprice);
+          pvRenderAll();
+        }
       });
       document.getElementById("pvFavAdd").addEventListener("click", function(){
         var ids = Object.keys(pvFavs).filter(function(k){ return pvFavs[k]; });
         if(!ids.length){ toast("Tap the heart on up to 3 products first"); return; }
         var favAdded = 0;
-        ids.forEach(function(id){ if(addToCart(id === "hoodie" ? pvHoodieId() : id, true)) favAdded++; });
+        ids.forEach(function(id){ if(addToCart(id === "hoodie" ? pvHoodieId() : id === "pettee" ? pvTeeId() : id === "crewneck" ? pvCrewneckId() : id, true)) favAdded++; });
         if(!favAdded) return;
         toast("Your favourites are in the cart");
         openCart();
@@ -5866,6 +6050,10 @@ var PV_STYLE_SETS = {
           pvBuildWins(st.winsBox, st.prod, st.img, !pvFeatOriginal);
         });
         document.getElementById("pvFeatEmpty").style.display = pvPhotos.length ? "none" : "";
+        /* The featured stage follows a colour change too (hoodie / tee /
+           crewneck) — its base image is colour-aware, not the fixed one. */
+        var _fp = pvProd(pvFeatured);
+        if(_fp){ var _fb2 = pvFeaturedBase(_fp); if(pvFeatImg.getAttribute("src") !== _fb2) pvFeatImg.src = _fb2; }
         pvFeatList = pvBuildWins(pvFeatWins, pvProd(pvFeatured), pvFeatImg, !pvFeatOriginal);
         if(typeof pvRenderScene === "function") pvRenderScene();
         if(typeof certPaint === "function") certPaint();
@@ -5894,7 +6082,12 @@ var PV_STYLE_SETS = {
       function certKidName(){
         var inp = document.getElementById("certKidName");
         var v = inp ? inp.value.trim() : "";
-        return v || "Emma";
+        return v || "Your Child";
+      }
+      function certMsgText(){
+        var inp = document.getElementById("certMsg");
+        var v = inp ? inp.value.trim() : "";
+        return v || "I saw you being kind when you shared your toys, and brave when the thunder came. Keep shining — I am so proud of you!";
       }
       function certStar(ctx, cx, cy, r, color){
         ctx.save();
@@ -6248,7 +6441,7 @@ var PV_STYLE_SETS = {
         ctx.beginPath(); ctx.roundRect(300, 382, 560, 116, 12); ctx.fill(); ctx.stroke();
         ctx.strokeStyle = "#D4AF37"; ctx.lineWidth = 0.8;
         ctx.beginPath(); ctx.roundRect(304, 386, 552, 108, 9); ctx.stroke();
-        var msg = "Dear " + name + ", I saw you being kind when you shared your toys, and brave when the thunder came. Keep shining — I am so proud of you!";
+        var msg = "Dear " + name + ", " + certMsgText();
         ctx.fillStyle = "#0E2E1B";
         ctx.font = "italic 13px Georgia, serif";
         var lines = certWrapText(ctx, msg, 520);
@@ -6359,6 +6552,8 @@ var PV_STYLE_SETS = {
       }
       /* --- certificate personalizer wiring --- */
       (function(){
+        var msgInp = document.getElementById("certMsg");
+        if(msgInp) msgInp.addEventListener("input", function(){ certPaint(); });
         var nameInp = document.getElementById("certKidName");
         if(nameInp){
           nameInp.addEventListener("input", function(){ pvRenderAll(); });
@@ -6596,6 +6791,137 @@ var PV_STYLE_SETS = {
         btn.addEventListener("click", function(){ playing ? stop() : start(); });
         vol.addEventListener("input", function(){ if(master) master.gain.value = (vol.value/100)*.8; });
       })();
+      /* ============ Site-wide image lightbox (2026-12-01) ============
+         Any photo, large: style tiles, product mockups, puzzle scenes,
+         the certificate, the hero. A tap on a style tile still makes the
+         portrait — the lightbox opens only on the small magnifier button
+         on the tile, never on the tile tap itself. Close on backdrop,
+         Esc, or the X; arrows move within the same section's images. */
+      var CPSLB = (function(){
+        var overlay = null, img = null, cap = null;
+        var items = [], idx = 0, lastFocus = null, touchX = null;
+        function els(){
+          if(!overlay){
+            overlay = document.getElementById("cpsLightbox");
+            img = document.getElementById("cpsLbImg");
+            cap = document.getElementById("cpsLbCap");
+          }
+          return !!overlay;
+        }
+        function show(i){
+          if(!items.length || !els()) return;
+          idx = ((i % items.length) + items.length) % items.length;
+          var it = items[idx];
+          img.src = it.src; img.alt = it.alt || "";
+          cap.textContent = it.cap || "";
+          overlay.hidden = false;
+          document.body.style.overflow = "hidden";
+        }
+        function open(list, start){
+          items = list || [];
+          if(!items.length) return;
+          lastFocus = document.activeElement;
+          show(start || 0);
+          var c = overlay.querySelector("[data-lb-close]");
+          if(c) c.focus();
+        }
+        function close(){
+          if(!els()) return;
+          overlay.hidden = true;
+          document.body.style.overflow = "";
+          if(lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        function openStyles(card){
+          var cards = document.querySelectorAll("#pvStyleGrid .style-card");
+          var list = [], start = 0;
+          cards.forEach(function(c, i){
+            var im = c.querySelector(".style-art img");
+            if(im && im.getAttribute("src")) list.push({ src:im.getAttribute("src"), alt:im.getAttribute("alt") || "", cap:c.querySelector("h3") ? c.querySelector("h3").textContent : "" });
+            if(c === card) start = list.length - 1;
+          });
+          open(list, start);
+        }
+        function openPv(tile){
+          var tiles = document.querySelectorAll("#pvGallery .pv-tile");
+          var list = [], start = 0;
+          tiles.forEach(function(t){
+            var im = t.querySelector(".pv-base");
+            if(im && im.getAttribute("src")) list.push({ src:im.getAttribute("src"), alt:im.getAttribute("alt") || "", cap:t.querySelector("h3") ? t.querySelector("h3").textContent : "" });
+            if(t === tile) start = list.length - 1;
+          });
+          open(list, start);
+        }
+        function openShop(card){
+          var list = [], start = 0;
+          var thumbs = card.querySelectorAll("[data-view]");
+          if(thumbs.length){
+            thumbs.forEach(function(th, i){
+              list.push({ src:th.getAttribute("data-view"), alt:"", cap:th.getAttribute("aria-label") ? th.getAttribute("aria-label").replace("View: ", "") : "" });
+              if(th.classList.contains("active")) start = i;
+            });
+            open(list, start);
+            return;
+          }
+          var im = card.querySelector(".product-art img");
+          if(im && im.getAttribute("src")){
+            open([{ src:im.getAttribute("src"), alt:im.getAttribute("alt") || "", cap:card.querySelector("h3") ? card.querySelector("h3").textContent : "" }], 0);
+          }
+        }
+        function openHero(which){
+          var b = document.getElementById("baBeforeImg"), a = document.getElementById("baAfterImg");
+          var list = [];
+          if(b && b.getAttribute("src")) list.push({ src:b.getAttribute("src"), alt:b.getAttribute("alt") || "", cap:"Before — your photo" });
+          if(a && a.getAttribute("src")) list.push({ src:a.getAttribute("src"), alt:a.getAttribute("alt") || "", cap:"After — delivered in 24 hours" });
+          open(list, which === "after" ? 1 : 0);
+        }
+        function openCert(){
+          var cv = document.getElementById("certCanvas");
+          if(!cv) return;
+          try { open([{ src:cv.toDataURL("image/png"), alt:"Personalized Nice List certificate preview", cap:"Your certificate — tap the X to go back" }], 0); } catch(e){ /* canvas tainted: no lightbox */ }
+        }
+        function bind(){
+          if(!els()) return;
+          overlay.addEventListener("click", function(e){ if(e.target === overlay) close(); });
+          overlay.querySelector("[data-lb-close]").addEventListener("click", close);
+          overlay.querySelector("[data-lb-prev]").addEventListener("click", function(){ show(idx - 1); });
+          overlay.querySelector("[data-lb-next]").addEventListener("click", function(){ show(idx + 1); });
+          document.addEventListener("keydown", function(e){
+            if(overlay.hidden) return;
+            if(e.key === "Escape") close();
+            else if(e.key === "ArrowLeft") show(idx - 1);
+            else if(e.key === "ArrowRight") show(idx + 1);
+          });
+          overlay.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, { passive:true });
+          overlay.addEventListener("touchend", function(e){
+            if(touchX === null) return;
+            var dx = e.changedTouches[0].clientX - touchX;
+            if(Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+            touchX = null;
+          }, { passive:true });
+          ["baBeforeImg", "baAfterImg"].forEach(function(id, i){
+            var el = document.getElementById(id);
+            if(el) el.addEventListener("click", function(){ openHero(i === 1 ? "after" : "before"); });
+          });
+          var cv = document.getElementById("certCanvas");
+          if(cv) cv.addEventListener("click", openCert);
+          document.addEventListener("click", function(e){
+            var s = e.target.closest("[data-lb-single]");
+            if(s){
+              var src = s.getAttribute("data-lb-src") || s.getAttribute("src") || "";
+              if(src) open([{ src:src, alt:s.getAttribute("alt") || "", cap:s.getAttribute("data-lb-cap") || "" }], 0);
+            }
+          });
+        }
+        if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+        else bind();
+        return { open:open, close:close, openStyles:openStyles, openPv:openPv, openShop:openShop, openHero:openHero, openCert:openCert };
+      })();
     </script>
+    <div id="cpsLightbox" class="lb-overlay" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Close">×</button>
+      <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Previous photo">‹</button>
+      <figure class="lb-figure"><img id="cpsLbImg" class="lb-img" alt="" /><figcaption id="cpsLbCap" class="lb-cap"></figcaption></figure>
+      <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Next photo">›</button>
+    </div>
   </body>
 </html>

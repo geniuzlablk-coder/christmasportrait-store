@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Christmas Portrait Blanket — Christmas Portrait Studio</title>
+<meta name="description" content="Your portrait on a soft velveteen plush blanket — the whole family on the sofa, in a gold frame. Three sizes, made to order." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{ --green:#07180F; --green2:#0B2A1D; --gold:#D4AF37; --cream:#FDF6E3; --bg:#FFFDF7; --ink:#1E2A24; --muted:#5A6B60; --line:#E4DCC8; --surface:#FFFFFF; }
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Jost",system-ui,sans-serif; font-size:18px; line-height:1.6; }
+h1,h2,h3,.serif{ font-family:"Playfair Display",Georgia,serif; }
+a{ color:var(--green); }
+.wrap{ max-width:1180px; margin:0 auto; padding:0 20px; }
+.topbar{ background:var(--green); color:#FDF6E3; position:sticky; top:0; z-index:50; }
+.topbar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:10px; padding-bottom:10px; }
+.brand{ display:flex; align-items:center; gap:11px; text-decoration:none; }
+.brand img{ width:40px; height:40px; border-radius:9px; object-fit:cover; border:1px solid rgba(212,175,55,.55); display:block; }
+.brand .wordmark{ font-family:"Playfair Display",Georgia,serif; font-size:20px; font-weight:600; color:var(--gold); letter-spacing:.04em; line-height:1.1; }
+.links{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.links a{ color:#FDF6E3; text-decoration:none; font-weight:600; font-size:.95rem; }
+.links a:hover{ color:var(--gold); }
+.cart-btn{ background:var(--gold); color:#23180A; border:0; border-radius:999px; font-weight:700; padding:.55rem 1.1rem; cursor:pointer; font-family:inherit; font-size:.95rem; min-height:44px; text-decoration:none; display:inline-flex; align-items:center; }
+.crumbs{ font-size:.95rem; color:var(--muted); margin:22px 0 0; }
+.crumbs a{ color:var(--muted); }
+.hero{ display:grid; grid-template-columns:1.05fr 1fr; gap:36px; padding:26px 0 8px; align-items:start; }
+.hero-photo img{ width:100%; height:auto; display:block; border-radius:14px; box-shadow:0 10px 34px rgba(7,24,15,.28); cursor:zoom-in; }
+.thumbs{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.thumbs button{ border:2px solid var(--line); background:#fff; border-radius:10px; padding:4px; cursor:pointer; min-height:44px; }
+.thumbs button.active{ border-color:var(--gold); }
+.thumbs img{ width:64px; height:64px; object-fit:cover; border-radius:6px; display:block; }
+.kicker{ color:#A8842A; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.85rem; margin:0 0 8px; }
+.hero h1{ font-size:2.4rem; line-height:1.15; margin:0 0 10px; color:var(--green); }
+.price-big{ font-family:"Playfair Display",serif; font-size:3rem; font-weight:800; color:var(--gold); line-height:1; }
+.price-note{ color:var(--muted); font-size:1rem; margin:4px 0 14px; }
+.lede{ font-size:1.15rem; margin:0 0 8px; }
+.best{ color:var(--muted); margin:0 0 18px; }
+.opt-group{ margin:0 0 16px; }
+.opt-group .opt-label{ font-weight:700; margin-bottom:8px; display:block; }
+.pills{ display:flex; gap:8px; flex-wrap:wrap; }
+.pill{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:.55rem 1.1rem; font-family:inherit; font-weight:600; cursor:pointer; font-size:.95rem; min-height:44px; }
+.pill.active{ border-color:var(--gold); background:var(--cream); box-shadow:0 0 0 2px rgba(212,175,55,.35); }
+.choice-line{ font-weight:600; margin:0 0 16px; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border:0; cursor:pointer; font-family:inherit; font-weight:700; font-size:1.1rem; padding:.8rem 1.5rem; border-radius:999px; text-decoration:none; min-height:56px; }
+.btn-gold{ background:var(--gold); color:#23180A; }
+.btn-green{ background:var(--green); color:#FDF6E3; }
+.btn-ghost{ background:transparent; border:1.5px solid var(--green); color:var(--green); }
+.btn-row{ display:flex; gap:10px; flex-wrap:wrap; margin:6px 0 14px; }
+.added{ background:#EAF6EC; border:1.5px solid #2E7D32; border-radius:12px; padding:12px 16px; margin:0 0 14px; }
+.added[hidden]{ display:none; }
+.cutoff{ background:var(--cream); border:1.5px solid var(--gold); border-radius:12px; padding:12px 16px; margin:0 0 10px; }
+.cutoff b{ color:var(--green); }
+.fine{ color:var(--muted); font-size:.95rem; margin:0 0 6px; }
+.how{ background:var(--green); color:#FDF6E3; border-radius:16px; padding:28px; margin:36px 0; }
+.how h2{ color:var(--gold); margin:0 0 18px; }
+.how-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.step-num{ width:46px; height:46px; border-radius:50%; background:var(--gold); color:var(--green); font-family:"Playfair Display",serif; font-weight:800; font-size:1.3rem; display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+.how h3{ color:#FDF6E3; margin:0 0 6px; }
+.how p{ margin:0; color:#D8E4D8; }
+section.block{ margin:36px 0; }
+section.block h2{ color:var(--green); margin:0 0 6px; }
+section.block .sub{ color:var(--muted); margin:0 0 18px; max-width:44rem; }
+.details{ border-top:1.5px solid var(--line); }
+.details div{ display:grid; grid-template-columns:220px 1fr; gap:18px; padding:16px 0; border-bottom:1.5px solid var(--line); }
+.details dt{ font-weight:700; color:var(--green); }
+.details dd{ margin:0; }
+.worlds{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.world{ border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; text-decoration:none; color:var(--ink); }
+.world img{ width:100%; height:190px; object-fit:cover; object-position:center 25%; display:block; }
+.world .w-body{ padding:12px 14px; }
+.world h3{ font-size:1.1rem; margin:0 0 4px; color:var(--green); }
+.world p{ margin:0; color:var(--muted); font-size:.95rem; }
+.pairs{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.pair{ border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; text-decoration:none; color:var(--ink); display:block; }
+.pair img{ width:100%; height:170px; object-fit:cover; display:block; }
+.pair .p-body{ padding:12px 14px; }
+.pair h3{ font-size:1.15rem; margin:0 0 4px; color:var(--green); }
+.pair .p-price{ font-family:"Playfair Display",serif; font-weight:800; color:var(--gold); font-size:1.3rem; }
+.faq-item{ border:1.5px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; background:#fff; }
+.faq-item h3{ margin:0 0 6px; font-size:1.15rem; color:var(--green); }
+.faq-item p{ margin:0; }
+footer{ background:var(--green); color:#FDF6E3; margin-top:48px; padding:32px 0; }
+footer .packs{ font-size:1.15rem; margin:0 0 10px; }
+footer .packs b{ color:var(--gold); }
+footer p{ margin:0 0 8px; color:#D8E4D8; }
+footer a{ color:var(--gold); }
+.lb-overlay{ position:fixed; inset:0; z-index:9999; background:rgba(7,24,15,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; }
+.lb-overlay[hidden]{ display:none; }
+.lb-img{ max-width:min(96vw,1100px); max-height:76vh; width:auto; height:auto; border-radius:12px; box-shadow:0 24px 80px rgba(0,0,0,.5); }
+.lb-cap{ color:#FDF6E3; font-size:1rem; margin-top:14px; text-align:center; }
+.lb-close{ position:absolute; top:16px; right:16px; width:48px; height:48px; border-radius:50%; border:2px solid #D4AF37; background:rgba(7,24,15,.85); color:#D4AF37; font-size:1.7rem; line-height:1; cursor:pointer; }
+@media (max-width:860px){ .hero{ grid-template-columns:1fr; } .how-grid{ grid-template-columns:1fr; } .worlds{ grid-template-columns:repeat(2,1fr); } .pairs{ grid-template-columns:1fr; } .details div{ grid-template-columns:1fr; gap:4px; } .hero h1{ font-size:1.9rem; } .links a{ display:none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Christmas Portrait Studio — home">
+      <img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/c4d5fe32-71f7-4c7d-a2a6-062334e904f0" alt="" width="40" height="40" />
+      <span class="wordmark">Christmas Portrait Studio</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html#styles">Styles</a>
+      <a href="index.html#preview-studio">Your photo</a>
+      <a href="index.html#packs">Packs</a>
+      <a href="index.html#shop">Gifts</a>
+      <a href="index.html#puzzles">Puzzles</a>
+      <a href="index.html#certificate-studio">Certificate</a>
+      <a class="cart-btn" href="index.html">Cart · <span id="ppCartCount">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="index.html">Studio</a> / <a href="index.html#shop">Gifts</a> / Christmas Portrait Blanket</p>
+
+  <div class="hero">
+    <div class="hero-photo">
+      <img id="ppHeroImg" src="https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68322/8862/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front" alt="A soft velveteen plush blanket with a family Christmas portrait in a gold frame" />
+      <div class="thumbs"><button type="button" data-thumb="https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68322/8862/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front" aria-label="View: 30×40 — $59"><img src="https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68322/8862/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front" alt="30×40 — $59" loading="lazy" /></button><button type="button" data-thumb="https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68323/9076/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front" aria-label="View: 50×60 — $69"><img src="https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68323/9076/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front" alt="50×60 — $69" loading="lazy" /></button><button type="button" data-thumb="https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68324/9077/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front" aria-label="View: 60×80 — $79"><img src="https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68324/9077/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front" alt="60×80 — $79" loading="lazy" /></button></div>
+    </div>
+    <div>
+      <p class="kicker">The whole family, on the sofa, in a gold frame</p>
+      <h1>Christmas Portrait Blanket</h1>
+      <p class="price-big" id="ppPrice">$59</p>
+      <p class="price-note">$59</p>
+      <p class="lede">Your portrait on a soft velveteen plush blanket — the whole family on the sofa, in a gold frame. Three sizes, made to order.</p>
+      <p class="best">Best for: The whole family, the sofa, the coldest nights</p>
+      <div class="opt-group" id="group-size"><span class="opt-label">Size</span><div class="pills"><button type="button" class="pill" data-group="size" data-value="30×40">30×40</button><button type="button" class="pill" data-group="size" data-value="50×60">50×60</button><button type="button" class="pill" data-group="size" data-value="60×80">60×80</button></div></div>
+      <p class="choice-line" id="ppChoice"></p>
+      <div class="btn-row">
+        <button class="btn btn-gold" type="button" id="ppAdd">Add to Cart</button>
+        <a class="btn btn-green" href="index.html#preview-studio">Make your portrait in the Studio</a>
+      </div>
+      <p class="added" id="ppAdded" hidden></p>
+      <p class="cutoff">Printed gifts: order by <b>Dec 10</b> for Christmas delivery. Printed gifts are made to order — the workshop needs 10 days. US shipping from $5.69.</p>
+      <p class="fine">Approve before you pay — nothing is made until you say yes. Checked by a real person, ready in 24 hours. Love-It Guarantee: 14 days.</p>
+      <p class="fine">Your photo stays yours. It is only ever used to make your portrait — never shared or sold.</p>
+    </div>
+  </div>
+
+  <div class="how">
+    <h2>How Your Heirloom Portrait Is Created</h2>
+    <div class="how-grid">
+      <div><div class="step-num">1</div><h3>Upload your photo</h3><p>In the Studio, upload a photo of your family, your child, or your pet. A phone photo is fine.</p></div>
+      <div><div class="step-num">2</div><h3>Approve your proof</h3><p>We make three versions in the world you pick. Choose the one you love — or tell us what to change and we make it again.</p></div>
+      <div><div class="step-num">3</div><h3>We print it, you gift it</h3><p>Only the portrait you approved is printed, made to order, and sent to you. Digital portraits arrive by email within 24 hours.</p></div>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>About this gift</h2>
+    <dl class="details">
+      <div><dt>What it is</dt><dd>A velveteen plush blanket — soft, warm, and made to be lived under. Three sizes: 30×40, 50×60, and 60×80.</dd></div><div><dt>How your portrait is printed</dt><dd>Your approved portrait is printed across the blanket in a gold frame, by dye-sublimation — the print stays soft, never stiff. Nothing is printed until you approve your proof.</dd></div><div><dt>Care</dt><dd>Machine wash cold, gentle. Tumble dry low.</dd></div>
+    </dl>
+  </section>
+
+  <section class="block">
+    <h2>More designs — your portrait, in any world</h2>
+    <p class="sub">Your portrait can be made in any of these worlds. Pick one in the Studio and your photo becomes the scene — same people, same faces, a whole new Christmas.</p>
+    <div class="worlds">
+      <a class="world" href="index.html#styles" data-lb="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/fc65d59c-4e08-44a3-bc39-0cd78cd68"><img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/fc65d59c-4e08-44a3-bc39-0cd78cd68" alt="Aurora Night" loading="lazy" /><div class="w-body"><h3>Aurora Night</h3><p>Parkas and cocoa under the northern lights</p></div></a><a class="world" href="index.html#styles" data-lb="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/75e98427-a486-4d83-9c04-261de71aa"><img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/75e98427-a486-4d83-9c04-261de71aa" alt="Christmas Market" loading="lazy" /><div class="w-body"><h3>Christmas Market</h3><p>Lanterns, stalls, and mulled cider</p></div></a><a class="world" href="index.html#styles" data-lb="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/3d547a29-c952-4e16-9a7f-4b5d73a00"><img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/3d547a29-c952-4e16-9a7f-4b5d73a00" alt="Frozen Pond" loading="lazy" /><div class="w-body"><h3>Frozen Pond</h3><p>Skates on, scarves on, snow falling</p></div></a><a class="world" href="index.html#styles" data-lb="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/9971cf4b-b362-49fc-ac8b-991a0c1cec57"><img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/9971cf4b-b362-49fc-ac8b-991a0c1cec57" alt="Christmas Kitchen" loading="lazy" /><div class="w-body"><h3>Christmas Kitchen</h3><p>Aprons on, cookies in the oven</p></div></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Pairs well with</h2>
+    <p class="sub">The same portrait, on the gifts that go with it — one photo, a whole Christmas morning.</p>
+    <div class="pairs">
+      <a class="pair" href="pillow.html"><img src="https://images-api.printify.com/mockup/6b0ef708fb460b59d902136b/79312/41242/christmas-portrait-pillow-personalized-family-portrait.jpg?camera_label=front" alt="Christmas Portrait Pillow" loading="lazy" /><div class="p-body"><h3>Christmas Portrait Pillow</h3><span class="p-price">$55</span></div></a><a class="pair" href="canvas.html"><img src="https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29159649/eea881b6-90fd-4485-aeef-f507eba96989" alt="Christmas Portrait Canvas" loading="lazy" /><div class="p-body"><h3>Christmas Portrait Canvas</h3><span class="p-price">$49</span></div></a><a class="pair" href="hoodie.html"><img src="https://images-api.printify.com/mockup/6b0556def1ebf06a4d09b745/33419/98424/christmas-portrait-hoodie-personalized-family-portrait.jpg?camera_label=front" alt="Christmas Portrait Hoodie" loading="lazy" /><div class="p-body"><h3>Christmas Portrait Hoodie</h3><span class="p-price">$54</span></div></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Questions, answered honestly</h2>
+    <div class="faq-item"><h3>What photo works best?</h3><p>A clear, front-facing photo of the people — or the pet — you want in the portrait. Good light, faces visible, everyone in frame. A phone photo is fine.</p></div><div class="faq-item"><h3>Do I have to pay before I see it?</h3><p>No. Upload your photo in the Studio, we make three versions, and you pick the one you love. You only pay for what you approve — nothing is printed until you say yes.</p></div><div class="faq-item"><h3>What if my portrait has a mistake?</h3><p>Tell us what to change and we will make it again. Re-rolls are free while your proof is open.</p></div><div class="faq-item"><h3>When will my gift arrive?</h3><p>Printed gifts are made to order — the workshop needs 10 days — so order by Dec 10 for Christmas delivery. Digital portraits are checked by a real person and ready in 24 hours; the download is instant once delivered.</p></div><div class="faq-item"><h3>Can I use a pet, or a child's drawing?</h3><p>Yes. The Studio has modes for children, families, pets, drawings, and a photo as-is — pick the one that fits your photo.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="packs"><b>Packs</b> $39 · $59 · $69 · $149 — portraits from $39, gifts from $24.</p>
+    <p>Printed gifts: order by Dec 10 for Christmas delivery. Digital portraits ready in 24 hours. Free digital Santa Letter with every portrait pack.</p>
+    <p>Approve before you pay · Checked by a real person · Love-It Guarantee, 14 days.</p>
+    <p>© 2026 Christmas Portrait Studio · <a href="index.html">christmasportrait.store</a></p>
+  </div>
+</footer>
+
+<div id="ppLightbox" class="lb-overlay" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close" type="button" id="ppLbClose" aria-label="Close">×</button>
+  <img id="ppLbImg" class="lb-img" alt="" />
+  <p id="ppLbCap" class="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var VARIANTS = [{"id": "blanket", "label": "30\u00d740", "price": 59, "img": "https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68322/8862/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front", "size": "30\u00d740"}, {"id": "blanket-5060", "label": "50\u00d760", "price": 69, "img": "https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68323/9076/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front", "size": "50\u00d760"}, {"id": "blanket-6080", "label": "60\u00d780", "price": 79, "img": "https://images-api.printify.com/mockup/6b0ef707fb460b59d9021365/68324/9077/christmas-portrait-blanket-personalized-family-portrait.jpg?camera_label=front", "size": "60\u00d780"}];
+  var GROUPS = [{"key": "size", "label": "Size", "choices": ["30\u00d740", "50\u00d760", "60\u00d780"]}];
+  var sel = {};
+  GROUPS.forEach(function(g){ sel[g.key] = g.choices[0]; });
+  function norm(key, v){ if(key === "size" && (v === "S" || v === "M" || v === "L" || v === "XL")) return "S"; return v; }
+  function currentVariant(){
+    for(var i = 0; i < VARIANTS.length; i++){
+      var v = VARIANTS[i], ok = true;
+      for(var j = 0; j < GROUPS.length; j++){
+        var g = GROUPS[j], sv = sel[g.key];
+        if(sv === undefined) continue;
+        if(v[g.key] === undefined) continue;
+        if(norm(g.key, sv) !== v[g.key]){ ok = false; break; }
+      }
+      if(ok) return v;
+    }
+    return VARIANTS[0];
+  }
+  function money(n){ return "$" + (Number.isInteger(n) ? n : n.toFixed(2)); }
+  function render(){
+    var v = currentVariant();
+    document.getElementById("ppPrice").textContent = money(v.price);
+    var ch = document.getElementById("ppChoice");
+    if(ch) ch.textContent = "Your pick: " + v.label;
+    var img = document.getElementById("ppHeroImg");
+    if(v.img && img.getAttribute("src") !== v.img) img.setAttribute("src", v.img);
+    document.querySelectorAll("[data-group]").forEach(function(b){
+      b.classList.toggle("active", sel[b.getAttribute("data-group")] === b.getAttribute("data-value"));
+    });
+    var pg = document.getElementById("group-pieces");
+    if(pg) pg.style.display = (sel.scene === "Kids 30-piece") ? "none" : "";
+    var th = document.querySelectorAll(".thumbs button");
+    th.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-thumb") === img.getAttribute("src")); });
+  }
+  document.querySelectorAll("[data-group]").forEach(function(b){
+    b.addEventListener("click", function(){
+      sel[b.getAttribute("data-group")] = b.getAttribute("data-value");
+      render();
+    });
+  });
+  document.querySelectorAll(".thumbs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.getElementById("ppHeroImg").setAttribute("src", b.getAttribute("data-thumb"));
+      render();
+    });
+  });
+  function readCart(){
+    try { var c = JSON.parse(localStorage.getItem("cps_cart_v1") || "{}") || {}; return (typeof c === "object" && !Array.isArray(c)) ? c : {}; }
+    catch(e){ return {}; }
+  }
+  function updateBadge(){
+    var n = 0, cart = readCart();
+    Object.keys(cart).forEach(function(k){ n += cart[k] || 0; });
+    var b = document.getElementById("ppCartCount");
+    if(b) b.textContent = n;
+  }
+  document.getElementById("ppAdd").addEventListener("click", function(){
+    var v = currentVariant();
+    var cart = readCart();
+    cart[v.id] = (cart[v.id] || 0) + 1;
+    try { localStorage.setItem("cps_cart_v1", JSON.stringify(cart)); } catch(e){}
+    updateBadge();
+    var c = document.getElementById("ppAdded");
+    c.innerHTML = "Added: <b>" + v.label + "</b> — <a href=\"index.html\">see it in your cart in the Studio</a>. Nothing is printed until you approve your portrait.";
+    c.hidden = false;
+  });
+  /* Lightbox: tap any photo to see it large. Close on backdrop, Esc, or the X. */
+  var lb = document.getElementById("ppLightbox"), lbImg = document.getElementById("ppLbImg"), lbCap = document.getElementById("ppLbCap");
+  function openLb(src, cap){ lbImg.src = src; lbCap.textContent = cap || ""; lb.hidden = false; document.body.style.overflow = "hidden"; }
+  function closeLb(){ lb.hidden = true; document.body.style.overflow = ""; }
+  document.getElementById("ppHeroImg").addEventListener("click", function(){ openLb(this.getAttribute("src"), this.getAttribute("alt")); });
+  document.querySelectorAll("[data-lb]").forEach(function(el){
+    el.addEventListener("click", function(e){ e.preventDefault(); openLb(el.getAttribute("data-lb"), el.getAttribute("alt") || ""); });
+  });
+  document.getElementById("ppLbClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){ if(!lb.hidden && e.key === "Escape") closeLb(); });
+  updateBadge();
+  render();
+})();
+</script>
+</body>
+</html>
